@@ -4,24 +4,24 @@
   "description": "AZ Architecture - Exploring contemporary projects, connecting professionals, showcasing Iranian heritage, and accessing research and articles.",
   "start_url": "/",
   "scope": "/",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
-      "src": "/public/assets/images/favicon.svg",
+      "src": "/assets/images/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "/public/assets/images/logo/AZ-Arch.svg",
+      "src": "/assets/images/logo/AZ-Arch.svg",
       "sizes": "192x192",
       "type": "image/svg+xml"
     },
     {
-      "src": "/public/assets/images/logo/AZ-Arch.svg",
+      "src": "/assets/images/logo/AZ-Arch.svg",
       "sizes": "512x512",
       "type": "image/svg+xml"
     }
