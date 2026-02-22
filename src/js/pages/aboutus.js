@@ -1,43 +1,42 @@
-// Blog page functionality
-export class BlogPage {
+// About Us page functionality
+export class AboutUsPage {
   constructor() {
     this.isLoaded = false;
-    this.blogArticles = [];
     this.currentLanguage = document.documentElement.lang || 'en';
   }
 
   async loadContent() {
     try {
-      // Load blog page HTML content
-      const response = await fetch('../src/pages/blog/blog.html');
+      // Load about us page HTML content
+      const response = await fetch('/src/pages/aboutus/aboutus.html');
       if (!response.ok) {
-        throw new Error(`Failed to load blog content: ${response.status}`);
+        throw new Error(`Failed to load about us content: ${response.status}`);
       }
       
-      const blogHtml = await response.text();
-      return blogHtml;
+      const aboutUsHtml = await response.text();
+      return aboutUsHtml;
     } catch (error) {
-      console.error('Error loading blog content:', error);  
+      console.error('Error loading about us content:', error);  
       return this.getFallbackContent();
     }
   }
 
   getFallbackContent() {
     return `
-      <article class="blog-page" id="blog-page">
-        <header class="page-header">
-          <h1 class="page-title" data-i18n="blog.title">Blog</h1>
-          <p class="page-subtitle" data-i18n="blog.subtitle">AZ Architecture Journal — thoughts, stories, and insights shaped with AI.</p>
-        </header>
-        <div class="placeholder-content">
-          <p data-i18n="global.loading">Loading...</p>
+      <div class="aboutus-page">
+        <div class="page-header">
+          <h1 class="page-title">About Us</h1>
+          <p class="page-subtitle">Understanding our mission and vision</p>
         </div>
-      </article>
+        <div class="placeholder-content">
+          <p>About us content is being loaded...</p>
+        </div>
+      </div>
     `;
   }
 
   async initializePage() {
-    console.log('Blog page initialized');
+    console.log('About Us page initialized');
     
     // Wait for i18n to be ready
     if (window.i18n && !window.i18n.initialized) {
@@ -62,20 +61,20 @@ export class BlogPage {
       this.refreshCurrentView();
     });
 
-    // Add page-specific interactivity
+    // Add any page-specific interactivity here
     this.setupPageInteractions();
   }
 
   setupPageInteractions() {
     // Simple fade-in animation for content
-    const blogContent = document.querySelector('.blog-content');
-    if (blogContent) {
-      blogContent.style.opacity = '0';
-      blogContent.style.transition = 'opacity 0.8s ease';
+    const textContent = document.querySelector('.aboutus-text');
+    if (textContent) {
+      textContent.style.opacity = '0';
+      textContent.style.transition = 'opacity 0.8s ease';
       
       // Trigger fade-in after a brief delay
       setTimeout(() => {
-        blogContent.style.opacity = '1';
+        textContent.style.opacity = '1';
       }, 100);
     }
   }
@@ -90,8 +89,9 @@ export class BlogPage {
   }
 
   destroy() {
-    console.log('Blog page destroyed');
+    console.log('About Us page destroyed');
   }
 }
 
-export default BlogPage;
+export default AboutUsPage;
+

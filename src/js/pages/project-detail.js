@@ -25,7 +25,7 @@ export class ProjectDetailPage {
    */
   async loadContent() {
     try {
-      const response = await fetch('../src/pages/project-detail/project-detail.html');
+      const response = await fetch('/src/pages/project-detail/project-detail.html');
       if (!response.ok) {
         throw new Error(`Failed to load project detail content: ${response.status}`);
       }
@@ -177,9 +177,9 @@ export class ProjectDetailPage {
     try {
       let dataUrl;
       if (this.currentProjectType === 'contemporary') {
-        dataUrl = '/frontend/public/data/contemporary-projects.json';
+        dataUrl = '/data/contemporary-projects.json';
       } else {
-        dataUrl = '/frontend/public/data/heritage-projects.json';
+        dataUrl = '/data/heritage-projects.json';
       }
       
       const response = await fetch(dataUrl);

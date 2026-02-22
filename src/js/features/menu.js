@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   await waitForRouter();
   
   // Load main menu header
-  fetch('../src/components/main-menu.html')
+  fetch('/src/components/main-menu.html')
     .then(response => {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -105,7 +105,7 @@ function updateMainNav(section) {
 // Function to load mobile menu
 async function loadMobileMenu() {
   try {
-    const response = await fetch('../src/components/mobile-menu.html');
+    const response = await fetch('/src/components/mobile-menu.html');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -300,7 +300,7 @@ function initializeMobileMoreMenu() {
 // Function to load footer
 async function loadFooter() {
   try {
-    const response = await fetch('../src/components/footer.html');
+    const response = await fetch('/src/components/footer.html');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }

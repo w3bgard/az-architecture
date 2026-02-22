@@ -151,7 +151,7 @@ export class NetworkPage {
   async loadContent() {
     try {
       // Load network page HTML content
-      const response = await fetch('../src/pages/network/network.html');
+      const response = await fetch('/src/pages/network/network.html');
       if (!response.ok) {
         throw new Error(`Failed to load network content: ${response.status}`);
       }

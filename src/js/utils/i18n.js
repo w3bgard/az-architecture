@@ -15,7 +15,7 @@ class I18nLoader {
    */
   async init() {
     try {
-      const configBasePath = '../src/config/';
+      const configBasePath = '/src/config/';
       
       // Load English strings (default)
       const enResponse = await fetch(configBasePath + 'strings.json');

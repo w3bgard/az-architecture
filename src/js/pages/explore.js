@@ -167,7 +167,7 @@ export class ExplorePage {
   async loadContent() {
     try {
       // Load archive page HTML content
-      const response = await fetch('../src/pages/explore/explore.html');
+      const response = await fetch('/src/pages/explore/explore.html');
       if (!response.ok) {
         throw new Error(`Failed to load explore content: ${response.status}`);
       }
@@ -236,7 +236,7 @@ export class ExplorePage {
 
   async loadHeritageData() {
     try {
-      const response = await fetch('/frontend/public/data/heritage-projects.json');
+      const response = await fetch('/data/heritage-projects.json');
       if (!response.ok) {
         throw new Error(`Failed to load heritage data: ${response.status}`);
       }
@@ -253,7 +253,7 @@ export class ExplorePage {
 
   async loadContemporaryData() {
     try {
-      const response = await fetch('/frontend/public/data/contemporary-projects.json');
+      const response = await fetch('/data/contemporary-projects.json');
       if (!response.ok) {
         throw new Error(`Failed to load contemporary data: ${response.status}`);
       }
