@@ -1,0 +1,347 @@
+{
+  "heritage": [
+    {
+      "id": 1,
+      "slug": "jameh-mosque-yazd",
+      "title_fa": "مسجد جامع یزد",
+      "title_en": "Jameh Mosque of Yazd",
+      "folderPath": "projects/heritage/yazd/jameh-mosque",
+      "location": {
+        "city_fa": "یزد",
+        "city_en": "Yazd",
+        "province_fa": "استان یزد",
+        "province_en": "Yazd Province",
+        "coordinates": {
+          "lat": 31.8974,
+          "lng": 54.3569
+        }
+      },
+      "era": {
+        "period_fa": "ایلخانی - تیموری",
+        "period_en": "Ilkhanid - Timurid",
+        "century_fa": "قرن ۶ تا ۹ هجری",
+        "century_en": "12th - 15th Century CE",
+        "year_built": "12th Century"
+      },
+      "architect": {
+        "name_fa": "سید رکن‌الدین محمد قاضی",
+        "name_en": "Seyyed Rokn al-Din Mohammad Qazi"
+      },
+      "type": {
+        "type_fa": "مسجد جامع",
+        "type_en": "Congregational Mosque",
+        "category": "mosque"
+      },
+      "preservation": {
+        "status_fa": "فعال",
+        "status_en": "Active",
+        "registration_fa": "ثبت ملی و میراث جهانی یونسکو (بخشی از شهر تاریخی یزد)",
+        "registration_en": "National Heritage & UNESCO World Heritage (Part of Historic City of Yazd)",
+        "registration_number": "206",
+        "condition_fa": "عالی",
+        "condition_en": "Excellent"
+      },
+      "dimensions": {
+        "area_sqm": 9200,
+        "height_m": 52,
+        "minaret_height_m": 48
+      },
+      "description": {
+        "short_fa": "یکی از شاخص‌ترین بناهای مذهبی ایران با گنبد دوپوسته و مناره‌های بلند",
+        "short_en": "One of Iran's most distinguished religious monuments with double-shell dome and tall minarets",
+        "long_fa": "مسجد جامع یزد یکی از شاخص‌ترین بناهای مذهبی ایران است که بر روی بقایای آتشکده‌ای ساسانی در قرن ششم هجری ساخته شد و در دوره‌های ایلخانی و تیموری به اوج شکوه خود رسید. این مسجد نمونه‌ای برجسته از هنر و مهندسی معماری در اقلیم کویری است، با گنبد دوپوسته، ایوان مرتفع، مناره‌های بلند و تزئینات خیره‌کننده کاشی معرق و کتیبه‌های قرآنی.\n\nمسجد دارای طرح ایوان واحد است؛ ایوان اصلی در ضلع جنوبی صحن قرار دارد و با دو مناره بلند از دور قابل شناسایی است. گنبد دوپوسته، شبستان‌های طاق‌دار، مقرنس‌کاری‌های ظریف و کاشی‌های فیروزه‌ای از ویژگی‌های بارز این بنا هستند.\n\nمحراب مسجد از شاهکارهای هنر گچ‌بری و کاشی‌کاری قرن هشتم هجری به شمار می‌رود. این مسجد همواره نقش مرکزی در زندگی مذهبی، آموزشی و اجتماعی مردم یزد داشته است.",
+        "long_en": "The Jameh Mosque of Yazd is one of Iran's most distinguished religious monuments, built atop the remains of a Sassanian fire temple in the 12th century. It reached its architectural zenith during the Ilkhanid and Timurid periods. This mosque stands as a masterpiece of desert architecture, featuring a double-shell dome, a soaring iwan, tall minarets, and exquisite faience tilework with Quranic inscriptions.\n\nThe mosque follows a single-iwan layout typical of central Iranian mosques. Its southern iwan opens to the main sanctuary, crowned by twin minarets visible from afar. The double-shell dome, vaulted prayer halls, fine muqarnas, and turquoise tilework are hallmarks of its design.\n\nThe mihrab, with its stucco and faience ornamentation, is a masterpiece of 14th-century Islamic art. Throughout its history, the mosque has served as a focal point for Yazd's religious, educational, and social life."
+      },
+      "features": {
+        "architectural_fa": [
+          "گنبد دوپوسته با ارتفاع ۵۲ متر",
+          "دو مناره بلند با ارتفاع ۴۸ متر",
+          "ایوان مرتفع رو به قبله",
+          "شبستان‌های طاق‌دار",
+          "مقرنس‌کاری ظریف",
+          "صحن مرکزی با کف سنگ‌فرش"
+        ],
+        "architectural_en": [
+          "Double-shell dome at 52 meters height",
+          "Twin minarets at 48 meters height",
+          "Soaring iwan facing Qibla",
+          "Vaulted prayer halls",
+          "Fine muqarnas ornamentation",
+          "Central courtyard with stone paving"
+        ],
+        "techniques_fa": [
+          "کاشی معرق با نقوش هندسی و گیاهی",
+          "کتیبه‌نگاری با خط ثلث و نسخ",
+          "گچ‌بری تزئینی در محراب",
+          "آجرچینی با طرح‌های هندسی",
+          "سازه گنبد با تکنیک دو پوسته"
+        ],
+        "techniques_en": [
+          "Mosaic tilework with geometric and floral patterns",
+          "Calligraphic inscriptions in Thuluth and Naskh scripts",
+          "Decorative stucco work in mihrab",
+          "Geometric brick patterns",
+          "Double-shell dome construction technique"
+        ]
+      },
+      "gallery": {
+        "counts": {
+          "exterior": 6,
+          "interior": 4,
+          "detail": 3,
+          "plan": 2
+        }
+      },
+      "references": [
+        {
+          "title_fa": "معماری اسلامی ایران در دوره ایلخانان",
+          "title_en": "Islamic Architecture of Iran in the Ilkhanid Period",
+          "author_fa": "دونالد ویلبر",
+          "author_en": "Donald Wilber",
+          "type": "book",
+          "year": 1955
+        },
+        {
+          "title_fa": "مسجد جامع یزد و تحولات تاریخی آن",
+          "title_en": "Jameh Mosque of Yazd and Its Historical Evolution",
+          "author_fa": "ایرج افشار",
+          "author_en": "Iraj Afshar",
+          "type": "paper",
+          "year": 1998
+        },
+        {
+          "title_fa": "شهر تاریخی یزد - پرونده ثبت جهانی",
+          "title_en": "Historic City of Yazd - UNESCO Nomination File",
+          "author_fa": "سازمان میراث فرهنگی ایران",
+          "author_en": "Iranian Cultural Heritage Organization",
+          "type": "document",
+          "year": 2017
+        }
+      ],
+      "related_projects": ["jameh-mosque-isfahan", "jameh-mosque-nain"],
+      "tags": ["ایلخانی", "تیموری", "مسجد", "یزد", "میراث جهانی", "کاشی‌کاری", "گنبد دوپوسته"]
+    },
+    {
+      "id": 2,
+      "slug": "jameh-mosque-isfahan",
+      "title_fa": "مسجد جامع اصفهان",
+      "title_en": "Jameh Mosque of Isfahan",
+      "folderPath": "projects/heritage/isfahan/jameh-mosque",
+      "location": {
+        "city_fa": "اصفهان",
+        "city_en": "Isfahan",
+        "province_fa": "استان اصفهان",
+        "province_en": "Isfahan Province",
+        "coordinates": {
+          "lat": 32.6681,
+          "lng": 51.6847
+        }
+      },
+      "era": {
+        "period_fa": "سلجوقی - صفوی",
+        "period_en": "Seljuk - Safavid",
+        "century_fa": "قرن ۵ تا ۱۱ هجری",
+        "century_en": "11th - 17th Century CE",
+        "year_built": "771 CE (expanded over centuries)"
+      },
+      "architect": {
+        "name_fa": "نامشخص (معماران متعدد در طول تاریخ)",
+        "name_en": "Unknown (Multiple architects throughout history)"
+      },
+      "type": {
+        "type_fa": "مسجد جامع",
+        "type_en": "Congregational Mosque",
+        "category": "mosque"
+      },
+      "preservation": {
+        "status_fa": "فعال",
+        "status_en": "Active",
+        "registration_fa": "میراث جهانی یونسکو (۲۰۱۲)",
+        "registration_en": "UNESCO World Heritage (2012)",
+        "registration_number": "1397",
+        "condition_fa": "عالی",
+        "condition_en": "Excellent"
+      },
+      "dimensions": {
+        "area_sqm": 20000,
+        "courtyard_area_sqm": 3700
+      },
+      "description": {
+        "short_fa": "نمونه کاملی از تکامل معماری ایرانی-اسلامی در طول یک هزاره",
+        "short_en": "A complete example of Iranian-Islamic architectural evolution over a millennium",
+        "long_fa": "مسجد جامع اصفهان یکی از قدیمی‌ترین مساجد ایران است که ساخت آن از سال ۷۷۱ میلادی آغاز شده و در طول بیش از هزار سال توسعه یافته است. این بنا نمایانگر سبک‌های مختلف معماری ایرانی-اسلامی از دوره سلجوقی تا صفوی است.\n\nمسجد دارای طرح چهار ایوانی است که الگوی اصلی مساجد ایرانی را تعریف کرد. دو گنبدخانه سلجوقی، شامل گنبد تاج‌الملک و گنبد نظام‌الملک، از شاهکارهای معماری آن دوره هستند.\n\nاین مسجد موزه‌ای زنده از تاریخ معماری ایران است، با بقایایی از دوره‌های مختلف که تکامل فنون ساخت و تزئینات را نشان می‌دهد.",
+        "long_en": "The Jameh Mosque of Isfahan is one of Iran's oldest mosques, with construction beginning in 771 CE and development continuing for over a millennium. This monument represents various styles of Iranian-Islamic architecture from the Seljuk to Safavid periods.\n\nThe mosque features a four-iwan layout that defined the prototype for Iranian mosques. Two Seljuk dome chambers, including the Taj al-Mulk and Nizam al-Mulk domes, are masterpieces of their era.\n\nThis mosque serves as a living museum of Iranian architectural history, with remnants from different periods showing the evolution of construction techniques and ornamentation."
+      },
+      "features": {
+        "architectural_fa": [
+          "طرح چهار ایوانی (الگوی مساجد ایرانی)",
+          "گنبدخانه نظام‌الملک (بزرگترین گنبد آجری جهان)",
+          "گنبدخانه تاج‌الملک",
+          "شبستان‌های متعدد با ستون‌های آجری",
+          "ایوان‌های چهارگانه با کاشی‌کاری",
+          "محراب‌های تاریخی از دوره‌های مختلف"
+        ],
+        "architectural_en": [
+          "Four-iwan layout (Iranian mosque prototype)",
+          "Nizam al-Mulk dome chamber (world's largest brick dome)",
+          "Taj al-Mulk dome chamber",
+          "Multiple prayer halls with brick columns",
+          "Four iwans with tilework",
+          "Historic mihrabs from different periods"
+        ],
+        "techniques_fa": [
+          "سازه گنبد آجری بدون پایه",
+          "آجرکاری تزئینی با الگوهای هندسی",
+          "گچ‌بری دوره سلجوقی و ایلخانی",
+          "کاشی‌کاری معرق صفوی",
+          "محراب‌های گچی اولجایتو"
+        ],
+        "techniques_en": [
+          "Self-supporting brick dome construction",
+          "Decorative brickwork with geometric patterns",
+          "Seljuk and Ilkhanid stucco work",
+          "Safavid mosaic tilework",
+          "Oljeitu stucco mihrabs"
+        ]
+      },
+      "gallery": {
+        "counts": {
+          "exterior": 4,
+          "interior": 3
+        }
+      },
+      "references": [
+        {
+          "title_fa": "مسجد جامع اصفهان",
+          "title_en": "The Friday Mosque at Isfahan",
+          "author_fa": "آنتونیو گودیو",
+          "author_en": "Antonio Godio",
+          "type": "book",
+          "year": 2008
+        },
+        {
+          "title_fa": "پرونده ثبت جهانی مسجد جامع اصفهان",
+          "title_en": "Masjed-e Jāmé of Isfahan - UNESCO Nomination File",
+          "author_fa": "یونسکو",
+          "author_en": "UNESCO",
+          "type": "document",
+          "year": 2012
+        }
+      ],
+      "related_projects": ["jameh-mosque-yazd", "naqsh-e-jahan-square"],
+      "tags": ["سلجوقی", "صفوی", "مسجد", "اصفهان", "چهار ایوانی", "میراث جهانی"]
+    },
+    {
+      "id": 3,
+      "slug": "persepolis",
+      "title_fa": "تخت جمشید",
+      "title_en": "Persepolis",
+      "folderPath": "projects/heritage/fars/persepolis",
+      "location": {
+        "city_fa": "مرودشت",
+        "city_en": "Marvdasht",
+        "province_fa": "استان فارس",
+        "province_en": "Fars Province",
+        "coordinates": {
+          "lat": 29.9347,
+          "lng": 52.8912
+        }
+      },
+      "era": {
+        "period_fa": "هخامنشی",
+        "period_en": "Achaemenid",
+        "century_fa": "قرن ۶ تا ۴ پیش از میلاد",
+        "century_en": "6th - 4th Century BCE",
+        "year_built": "515 BCE"
+      },
+      "architect": {
+        "name_fa": "نامشخص (به فرمان داریوش بزرگ)",
+        "name_en": "Unknown (Commissioned by Darius the Great)"
+      },
+      "type": {
+        "type_fa": "کاخ سلطنتی",
+        "type_en": "Royal Palace Complex",
+        "category": "palace"
+      },
+      "preservation": {
+        "status_fa": "موزه و محوطه باستانی",
+        "status_en": "Museum and Archaeological Site",
+        "registration_fa": "میراث جهانی یونسکو (۱۹۷۹)",
+        "registration_en": "UNESCO World Heritage (1979)",
+        "registration_number": "114",
+        "condition_fa": "ویرانه محافظت شده",
+        "condition_en": "Protected Ruins"
+      },
+      "dimensions": {
+        "area_sqm": 125000,
+        "terrace_area_sqm": 125000
+      },
+      "description": {
+        "short_fa": "پایتخت تشریفاتی شاهنشاهی هخامنشی و نماد شکوه ایران باستان",
+        "short_en": "Ceremonial capital of the Achaemenid Empire and symbol of ancient Persian glory",
+        "long_fa": "تخت جمشید که به یونانی پرسپولیس نامیده می‌شود، پایتخت تشریفاتی شاهنشاهی هخامنشی بود که ساخت آن در حدود سال ۵۱۵ پیش از میلاد به فرمان داریوش بزرگ آغاز شد. این مجموعه بزرگ شامل کاخ‌های متعدد، تالارهای بار، خزانه‌داری و دروازه ملل است.\n\nبناها بر روی صفه‌ای سنگی به ارتفاع ۱۵ متر ساخته شده‌اند. آپادانا یا تالار بار داریوش با ستون‌های عظیم سنگی و نقش‌برجسته‌های حک شده بر دیوارها، مهم‌ترین بنای این مجموعه است.\n\nنقش‌برجسته‌های تخت جمشید که نمایندگان ملل مختلف را در حال تقدیم هدایا نشان می‌دهند، گواهی بر گستردگی امپراتوری هخامنشی و هنر بی‌نظیر آن دوران است.",
+        "long_en": "Persepolis, known in Greek as the City of Persians, was the ceremonial capital of the Achaemenid Empire. Its construction began around 515 BCE by order of Darius the Great. This vast complex includes multiple palaces, audience halls, treasury buildings, and the Gate of All Nations.\n\nThe structures are built on a massive stone terrace 15 meters high. The Apadana, or Audience Hall of Darius, with its colossal stone columns and carved wall reliefs, is the most significant building in this complex.\n\nThe reliefs at Persepolis, depicting representatives of various nations presenting tribute, bear witness to the extent of the Achaemenid Empire and the unparalleled artistry of that era."
+      },
+      "features": {
+        "architectural_fa": [
+          "صفه سنگی به ارتفاع ۱۵ متر",
+          "دروازه ملل با مجسمه‌های گاو بالدار",
+          "آپادانا با ۷۲ ستون سنگی",
+          "تالار صدستون",
+          "کاخ داریوش (تچر)",
+          "کاخ خشایارشا (هدیش)",
+          "پلکان‌های سنگی با نقش‌برجسته"
+        ],
+        "architectural_en": [
+          "Stone terrace at 15 meters height",
+          "Gate of All Nations with winged bull sculptures",
+          "Apadana with 72 stone columns",
+          "Hall of Hundred Columns",
+          "Palace of Darius (Tachara)",
+          "Palace of Xerxes (Hadish)",
+          "Stone staircases with reliefs"
+        ],
+        "techniques_fa": [
+          "حجاری سنگ در مقیاس بزرگ",
+          "ستون‌سازی با سرستون‌های دوسر",
+          "نقش‌برجسته تراشی",
+          "کلمپ‌های فلزی برای اتصال سنگ‌ها",
+          "زهکشی پیشرفته زیرزمینی"
+        ],
+        "techniques_en": [
+          "Large-scale stone masonry",
+          "Column construction with double-headed capitals",
+          "Relief carving",
+          "Metal clamps for stone joining",
+          "Advanced underground drainage system"
+        ]
+      },
+      "gallery": {
+        "counts": {
+          "exterior": 5,
+          "detail": 4
+        }
+      },
+      "references": [
+        {
+          "title_fa": "تخت جمشید پایتخت درخشان ایران",
+          "title_en": "Persepolis: The Brilliant Capital of Iran",
+          "author_fa": "علی سامی",
+          "author_en": "Ali Sami",
+          "type": "book",
+          "year": 1970
+        },
+        {
+          "title_fa": "پرسپولیس - پرونده ثبت جهانی",
+          "title_en": "Persepolis - UNESCO World Heritage Nomination",
+          "author_fa": "یونسکو",
+          "author_en": "UNESCO",
+          "type": "document",
+          "year": 1979
+        }
+      ],
+      "related_projects": ["naqsh-e-rostam", "pasargadae"],
+      "tags": ["هخامنشی", "کاخ", "فارس", "میراث جهانی", "باستانی", "تخت جمشید"]
+    }
+  ]
+}

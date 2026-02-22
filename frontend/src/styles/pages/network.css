@@ -1,0 +1,221 @@
+/* ========================================
+   Network Page Styles
+   ======================================== */
+
+/* Note: Common page styles (header, subsections, filters, placeholders) 
+   are now in shared-pages.css */
+
+/* Network-specific hover behavior for glass-filter-select */
+.network-page .glass-filter-select:hover {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Event Card Styles (for Events subsection) */
+.network-page .event-card {
+  background: none;
+  border: none;
+  /* backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm); */
+  overflow: hidden;
+  
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.network-page .event-card:hover {
+  transform: translateY(-8px);
+}
+
+.network-page .event-image {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+}
+
+.network-page .event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.network-page .event-card:hover .event-image img {
+  transform: scale(1.05);
+}
+
+.network-page .event-badge {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-md);
+}
+
+.network-page .event-content {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  flex: 1;
+}
+
+.network-page .event-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--glass-border-light);
+}
+
+.network-page .event-date,
+.network-page .event-location {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.network-page .event-date i,
+.network-page .event-location i {
+  font-size: var(--font-size-sm);
+}
+
+.network-page .event-title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.network-page .event-description {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.network-page .event-organizer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--glass-border-light);
+}
+
+.network-page .event-organizer i {
+  font-size: var(--font-size-sm);
+}
+
+.network-page .event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.network-page .event-link:hover {
+  background: var(--color-primary-dark);
+  transform: translateX(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.network-page .event-link i {
+  transition: transform 0.3s ease;
+}
+
+.network-page .event-link:hover i {
+  transform: translateX(-4px);
+}
+
+[dir="rtl"] .network-page .event-link:hover {
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .network-page .event-link:hover i {
+  transform: translateX(4px);
+}
+
+/* ========================================
+   Responsive Design (Network-specific)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .network-page .event-image {
+    height: 250px;
+  }
+  
+  .network-page .event-content {
+    padding: var(--spacing-md);
+  }
+  
+  .network-page .event-title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .network-page .event-image {
+    height: 200px;
+  }
+  
+  .network-page .event-content {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+  
+  .network-page .event-title {
+    font-size: var(--font-size-base);
+  }
+  
+  .network-page .event-description {
+    font-size: var(--font-size-sm);
+  }
+  
+  .network-page .event-link {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+}
+

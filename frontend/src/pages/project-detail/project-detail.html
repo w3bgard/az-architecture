@@ -1,0 +1,195 @@
+<!-- Project Detail Page -->
+<div class="project-detail-page" id="project-detail-page">
+
+    <!-- Loading State -->
+    <div class="project-loading" id="project-loading">
+        <div class="loading-spinner"></div>
+        <p data-i18n="projectDetail.loading">Loading project...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="project-error" id="project-error" style="display: none;">
+        <i class="fas fa-exclamation-circle"></i>
+        <h2 data-i18n="projectDetail.notFound">Project Not Found</h2>
+        <p data-i18n="projectDetail.notFoundDescription">The project you're looking for doesn't exist or has
+            been moved.</p>
+        <a href="#explore" class="back-to-explore" data-i18n="projectDetail.backToExplore">Back to Explore</a>
+    </div>
+
+    <!-- Project Content (hidden until loaded) -->
+    <div class="project-content" id="project-content" style="display: none;">
+
+        <!-- Hero Section -->
+        <section class="project-hero" id="project-hero">
+            <div class="hero-image" id="hero-image">
+                <!-- Background image set via JS -->
+            </div>
+            <div class="hero-overlay">
+                <div class="hero-text">
+                    <h1 class="hero-title" id="hero-title"><!-- Project Title --></h1>
+                </div>
+
+                <!-- Quick Info Section - Inside Hero Overlay -->
+                <div class="project-quick-info" id="project-quick-info">
+                    <div class="quick-info-grid">
+                        <!-- Location - Common to both types -->
+                        <div class="info-item" id="info-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.location">Location</span>
+                                <span class="info-value" id="info-location-value"><!-- Location --></span>
+                            </div>
+                        </div>
+
+                        <!-- Era - Heritage only -->
+                        <div class="info-item info-heritage-only" id="info-era">
+                            <i class="fas fa-history"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.era">Era</span>
+                                <span class="info-value" id="info-era-value"><!-- Era --></span>
+                            </div>
+                        </div>
+
+                        <!-- Completion Year - Contemporary only -->
+                        <div class="info-item info-contemporary-only" id="info-completion-year" style="display: none;">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.completionYear">Completion Year</span>
+                                <span class="info-value" id="info-completion-year-value"><!-- Year --></span>
+                            </div>
+                        </div>
+
+                        <!-- Architect - Heritage (may be unknown) -->
+                        <div class="info-item info-heritage-only" id="info-architect">
+                            <i class="fas fa-drafting-compass"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.architect">Architect</span>
+                                <span class="info-value" id="info-architect-value"><!-- Architect --></span>
+                            </div>
+                        </div>
+
+                        <!-- Architect/Studio - Contemporary only -->
+                        <div class="info-item info-contemporary-only" id="info-architect-studio" style="display: none;">
+                            <i class="fas fa-building"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.architectStudio">Architect /
+                                    Studio</span>
+                                <span class="info-value"
+                                    id="info-architect-studio-value"><!-- Architect/Studio --></span>
+                            </div>
+                        </div>
+
+                        <!-- Type - Common to both types -->
+                        <div class="info-item" id="info-type">
+                            <i class="fas fa-building"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.type">Type</span>
+                                <span class="info-value" id="info-type-value"><!-- Type --></span>
+                            </div>
+                        </div>
+
+                        <!-- Preservation Status - Heritage only -->
+                        <div class="info-item info-heritage-only" id="info-status">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.preservationStatus">Preservation
+                                    Status</span>
+                                <span class="info-value" id="info-status-value"><!-- Preservation Status --></span>
+                            </div>
+                        </div>
+
+                        <!-- Project Status - Contemporary only -->
+                        <div class="info-item info-contemporary-only" id="info-project-status" style="display: none;">
+                            <i class="fas fa-tasks"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.projectStatus">Project Status</span>
+                                <span class="info-value" id="info-project-status-value"><!-- Project Status --></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Description Section -->
+        <section class="project-description" id="project-description">
+            <div class="description-content">
+                <p id="description-text"><!-- Long description --></p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="project-gallery" id="project-gallery">
+            <h2 class="section-title" data-i18n="projectDetail.gallery">Gallery</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery images loaded via JS -->
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="project-features" id="project-features">
+            <div class="features-grid">
+                <div class="features-column">
+                    <h2 class="section-title" data-i18n="projectDetail.architecturalFeatures">Architectural Features
+                    </h2>
+                    <ul class="features-list" id="architectural-features-list">
+                        <!-- Features loaded via JS -->
+                    </ul>
+                </div>
+                <div class="features-column">
+                    <h2 class="section-title" id="techniques-title" data-i18n="projectDetail.techniques">Construction
+                        Techniques</h2>
+                    <ul class="features-list" id="techniques-list">
+                        <!-- Techniques loaded via JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section class="project-references" id="project-references">
+            <h2 class="section-title" data-i18n="projectDetail.references">References</h2>
+            <ol class="references-list" id="references-list">
+                <!-- References loaded via JS -->
+            </ol>
+        </section>
+
+        <!-- Related Projects Section -->
+        <section class="project-related" id="project-related">
+            <h2 class="section-title" data-i18n="projectDetail.relatedProjects">Related Projects</h2>
+            <div class="related-grid" id="related-grid">
+                <!-- Related projects loaded via JS -->
+            </div>
+        </section>
+
+        <!-- Back Navigation -->
+        <section class="project-navigation">
+            <a href="#explore" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="projectDetail.backToExplore">Back to Explore</span>
+            </a>
+        </section>
+
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="project-lightbox" id="project-lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-content">
+            <img class="lightbox-image" id="lightbox-image" src="" alt="">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-counter" id="lightbox-counter">
+            <span id="lightbox-current">1</span> / <span id="lightbox-total">1</span>
+        </div>
+    </div>
+
+</div>

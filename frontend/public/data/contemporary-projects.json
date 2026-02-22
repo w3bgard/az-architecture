@@ -1,0 +1,228 @@
+{
+  "contemporary": [
+    {
+      "id": 1,
+      "slug": "an-do-residential",
+      "title_fa": "ساختمان مسکونی آن‌دو",
+      "title_en": "AnDo Residential Building",
+      "folderPath": "projects/contemporary/nextoffice/an-do",
+      "location": {
+        "city_fa": "تهران",
+        "city_en": "Tehran",
+        "province_fa": "استان تهران",
+        "province_en": "Tehran Province",
+        "country_fa": "ایران",
+        "country_en": "Iran",
+        "coordinates": {
+          "lat": 35.6892,
+          "lng": 51.3890
+        }
+      },
+      "completion_year": 2024,
+      "type": {
+        "type_fa": "مسکونی",
+        "type_en": "Residential",
+        "category": "residential"
+      },
+      "architect": {
+        "name_fa": "علیرضا تغابنی",
+        "name_en": "Alireza Taghaboni"
+      },
+      "studio": {
+        "name_fa": "نکست آفیس",
+        "name_en": "NextOffice",
+        "website": "https://nextoffice.ir"
+      },
+      "dimensions": {
+        "area_sqm": 2611
+      },
+      "team": {
+        "design_team": [
+          "Alireza Taghaboni", "Ebrahim Roostaee", "Elnaz Kharaghani", "Ali Ghods",
+          "Mohammadreza Gholami", "Mehran Motamedi", "Hoodad Zoroufchiyan",
+          "Gelare Geranseresht", "Negar Mansouri", "Amir Pourmohmmad",
+          "Sattar Ganjalipour", "Sara Tashayoei", "Simin Tavajoh", "Ali Maleki",
+          "Masoud Soufiani", "Peyman Nozari", "Golriz Hamidi", "Asal Karami",
+          "Ehsan Ahani", "Saba Salehi", "Dorsa Sadeghi"
+        ],
+        "mechanical_engineering": "Bahram Eksiri",
+        "electrical_engineering": "Amirhossein Azmayesh",
+        "structural_design": "Vahid Gharakhaninia",
+        "construction_management": "Nexa Line"
+      },
+      "photographers": ["Neel Studio", "Parham Taghioff", "Ehsan Hajirasouliha"],
+      "manufacturers": ["Khorasan", "Namachin Brick"],
+      "status": {
+        "status_fa": "تکمیل شده",
+        "status_en": "Completed"
+      },
+      "description": {
+        "short_fa": "تلاشی برای خلق گونه‌های جدیدی از سکونت در زمین‌های میان‌افزا با رهاسازی سیرکولاسیون و ترکیب آن با فضاهای باز",
+        "short_en": "An attempt to create new types of residence in infill plots by freeing circulation and intermixing it with open spaces",
+        "long_fa": "پروژه «آن‌دو» (که در فارسی به معنای آن دو نفر یا آن دو واحد است)، تلاشی برای خلق گونه‌های جدیدی از سکونت در زمین‌های میان‌افزا (Infill) محسوب می‌شود. با رهاسازی سیرکولاسیون (مسیرهای حرکتی) و ترکیب آن با فضاهای بازِ تراس، ورودی و حیاط، دو واحد موجود در هر طبقه به یک مجتمع مسکونی پویا و در عین حال آرام تبدیل شده‌اند.\n\nدو توده هم‌زمان و راه پله‌ای که گویی میان آن‌ها گیر کرده است، توالی‌های فضایی متنوعی ایجاد می‌کنند. این عناصر با فضاهای باز خود متحد شده و مجموعه‌ای شبیه به یک تفرجگاه سه‌بعدی را پدید آورده‌اند.\n\nنمای شمالی که رو به مدرسه قرار دارد، ماهیتی بسته‌تر دارد و دارای حداقل بازشوهاست. در مقابل، نمای جنوبی به دلیل گستردگی دید پیش رو، شخصیتی متخلخل‌تر دارد.\n\nبا پیروی از سنت کهن و دیرینه آجرکاری در ایران، آزمایش‌های طولانی‌مدتی با ترکیب رنگ‌ها انجام شد که در آن از خاک‌های چندرنگِ تپه‌های اطراف استفاده شد. در نهایت، ترکیبی از آجرها خلق شد که به فرم و فضا غنا بخشید و گرمای زندگی در سرزمین معماری خاک را به ساکنان هدیه داد.",
+        "long_en": "The AnDo Project—which literally translates to 'those two' in Farsi—is an attempt to create new types of residence in infill plots. By freeing the circulation and intermixing it with the open spaces of the terrace, the entrance, and the yard, the two units in each level have been turned into a vibrant yet peaceful residential complex, with each unit maintaining its independence from the other while participating in a perpetual dance with the help of the playful stairway that joins the pair.\n\nThe two synchronous masses and the stairway that seems stuck in between create variegated spatial sequences and united with their open spaces like a three-dimensional promenade.\n\nAnDo stands on a site in which spatial values vary greatly from one side to the other. The Northern façade which faces the school is more closed in nature, possessing the minimum number of openings mostly resulted from cuts in the form. Conversely, the Southern façade has a more porous character due to the vastness of the view before it.\n\nFollowing the great and long-lived tradition of brick-making in Iran, we attempted a long experimentation with color composition in the project by employing multicolored mud from different sources from the nearby hills. Ultimately, a hatch of bricks was created that enriched form and space, kept ties with the history of the material in the architecture of country, and gifted its guests with the warmth of the life lived in the homeland of earth architecture."
+      },
+      "features": {
+        "architectural_fa": [
+          "طرح دوگانه با واحدهای مستقل و مکمل",
+          "سیرکولاسیون رهاشده و ترکیب با فضای باز",
+          "راه‌پله بازیگوش میان دو توده",
+          "نمای شمالی بسته رو به مدرسه",
+          "نمای جنوبی متخلخل رو به منظره",
+          "تراس‌ها و حیاط‌های متعدد"
+        ],
+        "architectural_en": [
+          "Dual design with independent yet complementary units",
+          "Freed circulation intermixed with open spaces",
+          "Playful stairway between two masses",
+          "Closed northern façade facing school",
+          "Porous southern façade opening to view",
+          "Multiple terraces and courtyards"
+        ],
+        "materials_fa": [
+          "آجرهای دست‌ساز با ترکیب رنگی خاص",
+          "خاک چندرنگ از تپه‌های اطراف",
+          "آجر نماچین و خراسان"
+        ],
+        "materials_en": [
+          "Handmade bricks with unique color composition",
+          "Multicolored mud from nearby hills",
+          "Namachin and Khorasan brick"
+        ]
+      },
+      "gallery": {
+        "counts": {
+          "concept": 1,
+          "diagram": 1,
+          "plan": 2,
+          "section": 1,
+          "detail": 4,
+          "exterior": 13,
+          "interior": 6
+        }
+      },
+      "awards": [],
+      "publications": [
+        {
+          "title": "ArchDaily",
+          "year": 2024
+        }
+      ],
+      "related_projects": [],
+      "tags": ["مسکونی", "تهران", "آجر", "نکست‌آفیس", "معاصر", "میان‌افزا"]
+    },
+    {
+      "id": 2,
+      "slug": "presence-in-hormuz-2",
+      "title_fa": "حضور در هرمز ۲ (اقامتگاه ماجرا)",
+      "title_en": "Presence in Hormuz 2 (Majara Residence)",
+      "folderPath": "projects/contemporary/zav-architects/presence-in-hormuz-2",
+      "location": {
+        "city_fa": "جزیره هرمز",
+        "city_en": "Hormuz Island",
+        "province_fa": "استان هرمزگان",
+        "province_en": "Hormozgan Province",
+        "country_fa": "ایران",
+        "country_en": "Iran",
+        "coordinates": {
+          "lat": 27.0583,
+          "lng": 56.4608
+        }
+      },
+      "completion_year": 2020,
+      "type": {
+        "type_fa": "فرهنگی، اقامتی",
+        "type_en": "Cultural, Residential",
+        "category": "cultural"
+      },
+      "architect": {
+        "name_fa": "محمدرضا قدوسی، فاطمه رضایی، گلناز بهرامی، سروش مجیدی",
+        "name_en": "Mohamadreza Ghodousi, Fatemeh Rezaie, Golnaz Bahrami, Soroush Majidi"
+      },
+      "studio": {
+        "name_fa": "طراحان و بناکنندگان زاو",
+        "name_en": "ZAV Architects",
+        "website": "https://zavarchitects.com"
+      },
+      "dimensions": {
+        "area_sqm": 10300
+      },
+      "team": {
+        "design_team": [
+          "Sheila Ehsaei", "Sara Jafari", "Payman Barkhordari", "Mohsen Safshekan",
+          "Kaveh Rashidzadeh", "Hossein Panjehpour"
+        ],
+        "landscape": "Maryam Yousefi, Morteza Adib",
+        "interior_design": "Sara Jafari, Taraneh Behboud, Sara Nikkar, Mohsen Dehghan",
+        "lighting_consultant": "Tajang Light",
+        "structural_design": "Behrang Baniadam, Rouhi Touski",
+        "civil_engineer": "Farhad Beigi",
+        "mechanical_engineering": "Saeid Afsharian",
+        "electrical_engineering": "Pejman Moradian",
+        "construction_management": "Amir Tehrani Nobahari",
+        "supervisor": "Soroush Majidi, Payman Barkhordari, Sheila Ehsaei"
+      },
+      "photographers": ["Soroush Majidi", "Tahmineh Monzavi", "DJI", "Payman Barkhordari"],
+      "manufacturers": [],
+      "client": {
+        "owner": "Ali Rezvani",
+        "client": "Ehsan Rasoulof"
+      },
+      "status": {
+        "status_fa": "تکمیل شده",
+        "status_en": "Completed"
+      },
+      "description": {
+        "short_fa": "توانمندسازی جامعه محلی از طریق توسعه شهری با استفاده از تکنیک ابرخشت نادر خلیلی",
+        "short_en": "Community empowerment via urban development using Nader Khalili's super-adobe technique",
+        "long_fa": "جزیره هرمز، بندر تاریخی باشکوهی در تنگه استراتژیک هرمز در خلیج فارس (جنوب ایران) است که کنترل حمل‌ونقل نفت از خاورمیانه را بر عهده دارد. این جزیره دارای مناظر سورئال و رنگارنگ خیره‌کننده‌ای است. با این حال، ساکنان بومی این جزیره زیبا، توریستی و استراتژیک با مشکلات اقتصادی دست‌وپنجه نرم می‌کنند.\n\n«حضور در هرمز» مجموعه‌ای از توسعه‌های شهری توسط یک نهاد نیمه‌دولتی است که دفتر معماری زاو را برای توانمندسازی جامعه محلی جزیره به کار گرفته است. فاز دوم این پروژه، یک اقامتگاه فرهنگی چندمنظوره به نام «اقامتگاه ماجرا» است که زندگی مردم محلی و بازدیدکنندگان را از نظر فرهنگی و اقتصادی به هم پیوند می‌زند.\n\nپروژه از تعداد زیادی گنبدهای کوچک‌مقیاس تشکیل شده که با تکنیک ابداعی و ساده نادر خلیلی (استفاده از خاک کوبیده و شن) ساخته شده‌اند. کیسه‌های شنی که این ذرات فضایی (گنبدها) را می‌سازند، با شن حاصل از لایروبی اسکله هرمز پر شده‌اند؛ گویی زمین متورم شده تا فضایی برای اقامت و سکونت پدید آورد.",
+        "long_en": "Hormuz is a formerly glorious historic port in the strategic strait of Hormuz in the Persian Gulf, South of Iran, that controls the shipment of petroleum from the Middle East. The island has outstanding colorful surreal landscapes. Oddly, the local inhabitants of the beautiful, touristic and politically strategic island struggle economically.\n\nPresence in Hormuz is a series of urban developments by a semi-public institution that hired ZAV Architects, in order to empower the local community of the island. Its second phase is a multipurpose cultural residence called Majara residence (meaning adventure) that ties together the lives of local people and visitors both culturally and economically.\n\nThe project is a multitude of small-scale domes built with the super-adobe technique of Nader Khalili, the innovative and simple technique using rammed earth and sand. Domes are familiar structures in the region. Their small scale makes them compatible with the building capabilities of local craftsmen and unskilled workers. The sandbags that create the spatial particles (aka domes) are filled with the dredging sand of the Hormuz dock, as if the earth has swollen to produce space for accommodation."
+      },
+      "features": {
+        "architectural_fa": [
+          "گنبدهای کوچک‌مقیاس با تکنیک ابرخشت",
+          "استفاده از مصالح بومی و شن لایروبی اسکله",
+          "مشارکت و آموزش نیروی کار محلی",
+          "طراحی انطباق‌پذیر برای نیازهای آینده",
+          "ترکیب زندگی فرهنگی و اقتصادی"
+        ],
+        "architectural_en": [
+          "Small-scale domes using super-adobe technique",
+          "Use of local materials and dock dredging sand",
+          "Local workforce participation and training",
+          "Adaptive design for future needs",
+          "Integration of cultural and economic life"
+        ],
+        "materials_fa": [
+          "خاک کوبیده و شن (ابرخشت)",
+          "شن حاصل از لایروبی اسکله هرمز",
+          "مصالح بومی ایرانی"
+        ],
+        "materials_en": [
+          "Rammed earth and sand (super-adobe)",
+          "Dredging sand from Hormuz dock",
+          "Local Iranian materials"
+        ]
+      },
+      "gallery": {
+        "counts": {
+          "diagram": 1,
+          "exterior": 12,
+          "interior": 7,
+          "plan": 2,
+          "section": 3
+        }
+      },
+      "awards": [],
+      "publications": [
+        {
+          "title": "ArchDaily",
+          "year": 2020
+        }
+      ],
+      "related_projects": [],
+      "tags": ["فرهنگی", "اقامتی", "هرمز", "زاو", "ابرخشت", "توانمندسازی جامعه", "نادر خلیلی"]
+    }
+  ]
+}
+

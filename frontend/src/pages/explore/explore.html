@@ -1,0 +1,67 @@
+<!-- Explore Page -->
+<div class="explore-page" id="explore-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title" data-i18n="explore.title">Explore</h1>
+        <p class="page-subtitle" data-i18n="explore.subtitle">A curated collection of projects, archives, and insights
+            on Iranian architecture.</p>
+    </div>
+
+    <!-- Subsections Navigation -->
+    <div class="subsections-nav">
+        <button class="subsection-btn active" data-subsection="contemporary"
+            data-i18n="explore.subsections.contemporary">
+            Contemporary Projects
+        </button>
+        <button class="subsection-btn" data-subsection="heritage" data-i18n="explore.subsections.heritage">
+            Heritage & Archives
+        </button>
+        <button class="subsection-btn" data-subsection="research" data-i18n="explore.subsections.research">
+            Research & Insights
+        </button>
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="explore-content">
+
+        <!-- Filters and View Mode Controls Section -->
+        <div class="controls-wrapper">
+            <!-- Filters Row -->
+            <div class="filters-row" id="filters-row">
+                <!-- Filters will be dynamically loaded based on subsection -->
+            </div>
+
+            <!-- View Mode Controls -->
+            <div class="view-mode-controls">
+                <button class="view-mode-btn active" data-view-mode="large" title="Large View"
+                    data-i18n-title="explore.viewModes.large">
+                    <i class="fas fa-circle"></i>
+                </button>
+                <button class="view-mode-btn" data-view-mode="medium" title="Medium View"
+                    data-i18n-title="explore.viewModes.medium">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button class="view-mode-btn" data-view-mode="list" title="List View"
+                    data-i18n-title="explore.viewModes.list">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="explore-results" id="explore-results">
+            <div class="results-grid" data-view-mode="large">
+                <!-- Results will be dynamically loaded here -->
+                <div class="placeholder-card">
+                    <div class="placeholder-image"></div>
+                    <div class="placeholder-content">
+                        <h3>Featured Project</h3>
+                        <p>Architecture projects and heritage sites will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

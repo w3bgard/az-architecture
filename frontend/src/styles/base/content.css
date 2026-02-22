@@ -1,0 +1,82 @@
+/* content.css
+ * This file contains styles to adjust the position of the main content area
+ */
+
+/* Main content container class */
+.main-content {
+  max-width: 100%;
+  width: 100%;
+  margin: var(--spacing-sm) auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* App content container */
+#app-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Content container positioning */
+.content-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--spacing-sm);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Heading styles for content */
+.content-container h1,
+.content-container h2 {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+/* Responsive adjustments */
+/* Large tablets and small desktops */
+@media (max-width: 1024px) {
+  .main-content {
+    margin: var(--spacing-xs) auto;
+  }
+  
+  .content-container {
+    padding: 0 var(--spacing-xs);
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .main-content {
+    margin: var(--spacing-xs) auto;
+  }
+  
+  .content-container {
+    padding: 0 var(--spacing-xs);
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .main-content {
+    margin: var(--spacing-xxs) auto;
+  }
+  
+  .content-container {
+    padding: 0 var(--spacing-xxs);
+  }
+  
+  .content-container h1,
+  .content-container h2 {
+    margin-bottom: 1rem;
+  }
+} 

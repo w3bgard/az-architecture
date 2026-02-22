@@ -1,0 +1,504 @@
+/* ==== Utility Controls Container ==== */
+#utility-controls-container {
+  position: absolute; /* Keep as absolute so it's inside main-container */
+  z-index: 1001; /* Ensure it's above other elements like a potential overlay */
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allow clicks to pass through container to elements below */
+  top: 0;
+  left: 0;
+}
+
+/* RTL support will be handled in individual controls */
+
+/* Individual utility control wrapper */
+.utility-control {
+  position: absolute;
+  pointer-events: auto; /* Restore pointer events for the controls */
+}
+
+/* Position search control at top left corner */
+#utility-controls-container .search-control {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Position second control (theme toggle) at top right corner */
+#utility-controls-container .utility-control:nth-child(2) {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+/* Position third control (fullscreen button) at bottom right corner */
+#utility-controls-container .utility-control:nth-child(3) {
+  bottom: 0.5rem;
+  right: 0.5rem;
+}
+
+/* Position language control at bottom left corner */
+#utility-controls-container .language-control {
+  bottom: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Remove RTL position overrides to keep buttons in fixed positions regardless of language */
+
+#utility-controls-container button {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px; /* Circle shape */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Remove background */
+  /* background: transparent; */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  /* border: 0; */
+
+  /* Glass morphism effect */
+  backdrop-filter: var(--glass-blur-xs);
+  -webkit-backdrop-filter: var(--glass-blur-xs);
+  
+  font-size: var(--font-size-base);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  overflow: hidden;
+  position: relative; /* For positioning the dot */
+}
+
+/* Add black dot to all utility buttons */
+#utility-controls-container button::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: #000; /* Bold black dot */
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+#utility-controls-container button i { /* Target icons specifically */
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-text);
+  position: relative;
+  z-index: 2; /* Make sure icons appear above the dot if needed */
+  opacity: 0; /* Hide icons as we're using dots instead */
+}
+
+/* Remove hover background effect */
+#utility-controls-container button:hover {
+  /* background: var(--glass-bg); */
+  background: var(--glass-border);
+}
+
+#utility-controls-container button:active {
+  transform: scale(0.95);
+}
+
+/* Dark theme adjustments for utility controls */
+body.dark-theme #utility-controls-container button {
+  color: var(--color-text-muted); /* This will correctly use the dark theme's muted color */
+}
+
+/* Ensure dark theme uses the same dot color */
+body.dark-theme #utility-controls-container button::after {
+  background-color: #fff; /* White dot in dark theme */
+}
+
+/* Responsive: Adjust size on different screens */
+@media (max-width: 768px) { /* Medium screens */
+  #utility-controls-container button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  #utility-controls-container button i {
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 768px) { /* Mobile screens */
+  /* Hide theme toggle, fullscreen button, and language toggle on mobile screens */
+  #utility-controls-container .utility-control:nth-child(2),
+  #utility-controls-container .utility-control:nth-child(3),
+  #utility-controls-container .language-control {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) { /* Small screens */
+  #utility-controls-container button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  #utility-controls-container button i {
+    font-size: 0.8em;
+  }
+}
+
+/* Remove the theme dot styles as we're using universal dots now */
+.theme-dot {
+  display: none;
+}
+
+/* Remove fullscreen button square styling */
+#fullscreen-button::before {
+  display: none;
+}
+
+/* Theme toggle text styling */
+.theme-toggle-text {
+  position: absolute;
+  right: var(--spacing-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem; /* Reduced from var(--font-size-sm) to make it smaller */
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* Keep text positioning consistent in RTL mode */
+html[dir="rtl"] .theme-toggle-text {
+  right: var(--spacing-lg);
+  left: auto;
+}
+
+/* Dark theme adjustments for theme toggle text */
+body.dark-theme .theme-toggle-text {
+  color: var(--color-text-muted);
+}
+
+/* Fullscreen text styling */
+.fullscreen-text {
+  position: absolute;
+  right: var(--spacing-lg);
+  bottom: 50%;
+  transform: translateY(50%);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* Keep text positioning consistent in RTL mode */
+html[dir="rtl"] .fullscreen-text {
+  right: var(--spacing-lg);
+  left: auto;
+}
+
+/* Dark theme adjustments for fullscreen text */
+body.dark-theme .fullscreen-text {
+  color: var(--color-text-muted);
+}
+
+/* Language text styling */
+.utility-control .lang-text {
+  position: absolute;
+  left: var(--spacing-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* Language link styling (for standalone pages) */
+.utility-control .language-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur-xs);
+  -webkit-backdrop-filter: var(--glass-blur-xs);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.utility-control .language-link:hover {
+  background: var(--glass-border);
+}
+
+.utility-control .language-link:active {
+  transform: scale(0.95);
+}
+
+/* Responsive language link */
+@media (max-width: 768px) {
+  .utility-control .language-link {
+    width: 24px;
+    height: 24px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .utility-control .language-link {
+    width: 18px;
+    height: 18px;
+    font-size: 0.5rem;
+  }
+  
+  /* Hide fullscreen text on small screens */
+  .fullscreen-text {
+    display: none;
+  }
+}
+
+/* Keep text positioning consistent in RTL mode - fixed position regardless of language */
+html[dir="rtl"] .utility-control .lang-text {
+  left: var(--spacing-lg);
+  right: auto;
+}
+
+/* Dark theme adjustments for language text */
+body.dark-theme .utility-control .lang-text {
+  color: var(--color-text-muted);
+}
+
+/* Search text styling */
+.utility-control .search-text {
+  position: absolute;
+  left: var(--spacing-lg);
+  bottom: 50%;
+  transform: translateY(50%);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+/* Keep text positioning consistent in RTL mode */
+html[dir="rtl"] .utility-control .search-text {
+  left: var(--spacing-lg);
+  right: auto;
+}
+
+/* Dark theme adjustments for search text */
+body.dark-theme .utility-control .search-text {
+  color: var(--color-text-muted);
+}
+
+/* Search input field styling */
+.utility-control .search-input {
+  position: absolute;
+  left: var(--spacing-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 40px;
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur-xs);
+  -webkit-backdrop-filter: var(--glass-blur-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  outline: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.utility-control .search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.utility-control .search-input:focus {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* RTL support for search input - REMOVED to keep same position as English */
+/* html[dir="rtl"] .utility-control .search-input {
+  left: auto;
+  right: calc(40px + var(--spacing-sm));
+} */
+
+/* Dark theme adjustments for search input */
+body.dark-theme .utility-control .search-input {
+  color: var(--color-text);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+body.dark-theme .utility-control .search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+body.dark-theme .utility-control .search-input:focus {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* Responsive: Adjust search input on smaller screens */
+@media (max-width: 768px) {
+  .utility-control .search-input {
+    width: calc(100vw - 75px); /* Full viewport width minus margins and spacing */
+    height: 40px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .utility-control .search-input {
+    width: calc(100vw - 75px); /* Full viewport width minus margins and spacing */
+    height: 40px;
+    font-size: 0.7rem;
+  }
+}
+
+/* ==== Fullscreen Navigation Buttons ==== */
+.fullscreen-nav-container {
+  position: fixed;
+  top: var(--spacing-xs);
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 50px;
+  display: none; /* Hidden by default, shown only in fullscreen */
+  justify-content: center;
+  align-items: center;
+  gap: 600px; /* Gap between buttons to leave space for menu */
+  z-index: 1002;
+  pointer-events: none;
+  /* Force LTR direction to keep buttons fixed regardless of language */
+  direction: ltr;
+}
+
+/* Show only in fullscreen mode - using class-based approach for better compatibility */
+.fullscreen-active .fullscreen-nav-container {
+  display: flex;
+}
+
+.fullscreen-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur-xs);
+  -webkit-backdrop-filter: var(--glass-blur-xs);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* Arrow icons using CSS */
+.fullscreen-nav-btn::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #000;
+  border-left: 2px solid #000;
+  top: 50%;
+  left: 50%;
+}
+
+.fullscreen-nav-btn.nav-back::after {
+  transform: translate(-40%, -50%) rotate(-45deg);
+}
+
+.fullscreen-nav-btn.nav-forward::after {
+  transform: translate(-60%, -50%) rotate(135deg);
+}
+
+.fullscreen-nav-btn:hover {
+  background: var(--glass-border);
+}
+
+.fullscreen-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.fullscreen-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fullscreen-nav-btn:disabled:hover {
+  background: var(--glass-bg);
+}
+
+/* Dark theme adjustments for fullscreen nav */
+body.dark-theme .fullscreen-nav-btn::after {
+  border-color: #fff;
+}
+
+/* RTL override: Keep fullscreen nav buttons fixed regardless of language */
+html[dir="rtl"] .fullscreen-nav-container {
+  direction: ltr; /* Prevent RTL from affecting button order */
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+html[dir="rtl"] .fullscreen-nav-btn.nav-back::after {
+  transform: translate(-40%, -50%) rotate(-45deg); /* Keep same direction */
+}
+
+html[dir="rtl"] .fullscreen-nav-btn.nav-forward::after {
+  transform: translate(-60%, -50%) rotate(135deg); /* Keep same direction */
+}
+
+/* Responsive: Adjust fullscreen nav buttons on different screens */
+@media (max-width: 768px) {
+  .fullscreen-nav-container {
+    height: 36px;
+    gap: 180px;
+  }
+  
+  .fullscreen-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .fullscreen-nav-btn::after {
+    width: 6px;
+    height: 6px;
+    border-width: 1.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fullscreen-nav-container {
+    height: 30px;
+    gap: 120px;
+  }
+  
+  .fullscreen-nav-btn {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .fullscreen-nav-btn::after {
+    width: 5px;
+    height: 5px;
+    border-width: 1px;
+  }
+}
+

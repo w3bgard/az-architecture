@@ -1,0 +1,97 @@
+<!-- Mobile Menu Glass Filter (same filter as desktop menu) -->
+<svg class="glass-filter-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="menu-glass-filter" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="100%" height="100%" result="map" href="data:image/svg+xml,%3Csvg%20class%3D%22displacement-image%22%20viewBox%3D%220%200%20336%2096%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22red%22%20x1%3D%22100%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%220%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23000%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22red%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22blue%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%220%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23000%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22blue%22%2F%3E%0A%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%3C!--%20backdrop%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22336%22%20height%3D%2296%22%20fill%3D%22black%22%2F%3E%0A%20%20%20%20%20%20%3C!--%20red%20linear%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22336%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22url(%23red)%22%2F%3E%0A%20%20%20%20%20%20%3C!--%20blue%20linear%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22336%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22url(%23blue)%22%20style%3D%22mix-blend-mode%3A%20difference%22%2F%3E%0A%20%20%20%20%20%20%3C!--%20block%20out%20distortion%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%223.3600000000000003%22%20y%3D%223.3600000000000003%22%20width%3D%22329.28%22%20height%3D%2289.28%22%20rx%3D%2216%22%20fill%3D%22hsl(0%200%25%2050%25%20%2F%200.93%22%20style%3D%22filter%3Ablur(11px)%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"></feImage>
+      <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="dispRed" scale="-80" />
+      <feColorMatrix in="dispRed" type="matrix" values="1 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="red" />
+      <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="dispGreen" scale="-85" />
+      <feColorMatrix in="dispGreen" type="matrix" values="0 0 0 0 0
+                  0 1 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0" result="green" />
+      <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="dispBlue" scale="-90" />
+      <feColorMatrix in="dispBlue" type="matrix" values="0 0 0 0 0
+                  0 0 0 0 0
+                  0 0 1 0 0
+                  0 0 0 1 0" result="blue" />
+      <feBlend in="red" in2="green" mode="screen" result="rg" />
+      <feBlend in="rg" in2="blue" mode="screen" result="output" />
+      <feGaussianBlur in="output" stdDeviation="0.5" />
+    </filter>
+  </defs>
+</svg>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <div class="mobile-nav-container">
+        <a href="#explore" class="mobile-nav-item" data-section="explore" aria-label="Explore">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            <span data-i18n="navigation.explore">Explore</span>
+        </a>
+
+        <a href="#network" class="mobile-nav-item" data-section="network" aria-label="Network">
+            <i class="fas fa-network-wired" aria-hidden="true"></i>
+            <span data-i18n="navigation.network">Network</span>
+        </a>
+
+        <a href="#home" class="mobile-nav-item mobile-nav-logo" data-section="home" aria-label="Home">
+            <img src="../public/assets/images/logo/AZ-Arch.svg" alt="AZ Arch" class="mobile-logo-img">
+        </a>
+
+        <a href="#blog" class="mobile-nav-item" data-section="blog" aria-label="Blog">
+            <i class="fas fa-pen-nib" aria-hidden="true"></i>
+            <span data-i18n="navigation.blog">Blog</span>
+        </a>
+
+        <a href="#more" class="mobile-nav-item mobile-more-trigger" data-section="more" aria-label="More">
+            <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+            <span data-i18n="navigation.more">More</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Mobile More Menu Overlay -->
+<div class="mobile-more-overlay" id="mobile-more-overlay">
+    <div class="mobile-more-content">
+        <ul class="mobile-more-list">
+            <li>
+                <a href="#profile" data-section="profile">
+                    <i class="fas fa-user"></i>
+                    <span data-i18n="navigation.profile">Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="#aboutus" data-section="aboutus">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-i18n="navigation.aboutus">About AZ Arch</span>
+                </a>
+            </li>
+            <li>
+                <button id="mobile-theme-toggle" class="mobile-more-button">
+                    <i class="fas fa-circle-half-stroke"></i>
+                    <span data-i18n="controls.themeToggle">Toggle Theme</span>
+                </button>
+            </li>
+            <li>
+                <button id="mobile-fullscreen-toggle" class="mobile-more-button">
+                    <i class="fas fa-expand"></i>
+                    <span data-i18n="controls.fullscreenToggle">Toggle Fullscreen</span>
+                </button>
+            </li>
+            <li>
+                <button id="mobile-language-toggle" class="mobile-more-button">
+                    <i class="fas fa-language"></i>
+                    <span data-i18n="controls.languageToggle">Change Language</span>
+                </button>
+            </li>
+        </ul>
+        <!-- Footer content in mobile menu -->
+        <div class="mobile-more-footer">
+            <span class="copyright">©2025 AZ Arch | MVP</span>
+        </div>
+    </div>
+</div>

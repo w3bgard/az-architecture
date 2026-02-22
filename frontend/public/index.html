@@ -1,42 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="auto">
 
 <head>
+    <!-- Character encoding -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="global.appTitle">AZ Arch</title>
+
+    <!-- Responsive layout for all devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- iOS Fullscreen/Standalone Mode -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Android Chrome Fullscreen Mode -->
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Enable browser UI adaptation to light/dark mode -->
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Browser bar color sync with system theme -->
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+    <!-- SEO and title -->
+    <title data-i18n="global.appTitle">AZ Architecture</title>
+    <meta name="description"
+        content="AZ Architecture — The architecture network for exploring contemporary projects, connecting professionals, showcasing Iranian heritage, and accessing research and articles.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Open Graph (for social sharing)-->
+    <meta property="og:title" content="AZ Architecture — The Architecture Network">
+    <meta property="og:description"
+        content="AZ Architecture — The architecture network for exploring contemporary projects, connecting professionals, showcasing Iranian heritage, and accessing research and articles.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/og-cover.jpg">
+    <meta property="og:url" content="https://your-domain.com">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../src/styles/variables.css">
-    <link rel="stylesheet" href="../src/styles/typography-overrides.css">
-    <link rel="stylesheet" href="../src/styles/global.css">
-    <link rel="stylesheet" href="../src/styles/navigation.css">
-    <link rel="stylesheet" href="../src/styles/content.css">
-    <link rel="stylesheet" href="../src/styles/utility-controls.css">
-    <link rel="stylesheet" href="../src/styles/timeline.css">
-    <link rel="stylesheet" href="../src/styles/team.css">
-    <link rel="stylesheet" href="../src/styles/home.css">
+    <link rel="stylesheet" href="../src/styles/base/variables.css">
+    <link rel="stylesheet" href="../src/styles/base/reset.css">
+    <link rel="stylesheet" href="../src/styles/base/global.css">
+    <link rel="stylesheet" href="../src/styles/base/content.css">
+    <link rel="stylesheet" href="../src/styles/components/navigation.css">
+    <link rel="stylesheet" href="../src/styles/components/utility-controls.css">
+    <link rel="stylesheet" href="../src/styles/pages/home.css">
+    <link rel="stylesheet" href="../src/styles/pages/shared-pages.css">
+    <link rel="stylesheet" href="../src/styles/pages/explore.css">
+    <link rel="stylesheet" href="../src/styles/pages/network.css">
+    <link rel="stylesheet" href="../src/styles/pages/blog.css">
+    <link rel="stylesheet" href="../src/styles/pages/aboutus.css">
+    <link rel="stylesheet" href="../src/styles/pages/project-detail.css">
 
-    <!-- Fonts (optional) -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+    <!-- Ubuntu for English texts -->
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Vazirmatn for Persian texts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
 
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
-    <div id="dashboard-panel" class="hidden">
-        <!-- Dashboard content will go here -->
+    <!-- Fullscreen Navigation Buttons (outside main-container for proper fullscreen display) -->
+    <div class="fullscreen-nav-container">
+        <button class="fullscreen-nav-btn nav-back" id="fullscreen-nav-back" aria-label="Go Back" title="Back">
+            <!-- Arrow created via CSS -->
+        </button>
+        <button class="fullscreen-nav-btn nav-forward" id="fullscreen-nav-forward" aria-label="Go Forward"
+            title="Forward">
+            <!-- Arrow created via CSS -->
+        </button>
     </div>
 
     <div id="main-container">
         <!-- Utility Controls Container -->
         <div id="utility-controls-container">
-            <div class="utility-control">
-                <button id="dashboard" data-i18n-attr="title" data-i18n="controls.dashboard" aria-label="Dashboard">
-                    <i class="fas fa-user"></i> <!-- Profile icon instead of globe -->
+            <div class="utility-control search-control">
+                <button id="searchToggle" data-i18n-attr="title" data-i18n="controls.searchToggle" aria-label="Search">
+                    <!-- Search button -->
                 </button>
             </div>
             <div class="utility-control">
@@ -64,26 +113,47 @@
 
         <!-- Main content area -->
         <main id="app-content">
-            <div class="main-content">
-                <!-- Page content will be dynamically inserted here -->
+            <div class="content-direction-wrapper">
+                <div class="main-content">
+                    <!-- Home Page Component -->
+                    <div class="home-hero">
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <div class="hero-logo-container">
+                                    <img src="assets/images/logo/AZ-Arch.svg" alt="AZ Arch Logo" class="hero-logo">
+                                </div>
+                                <p class="hero-tagline" data-i18n="home.tagline">
+                                    The Architecture Network
+                                </p>
+                                <p class="hero-subtitle" data-i18n="home.subtitle">
+                                    Turning insights into design opportunities
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
 
-        <!-- No footer as per requirements -->
+        <!-- Global Blur Background Overlay for all images -->
+        <div id="global-blur-background" class="global-blur-background"></div>
     </div>
 
     <!-- JS (Defer loading) -->
-    <script type="module" src="../src/js/main.js" defer></script>
-    <script type="module" src="../src/js/router.js" defer></script>
-    <script type="module" src="../src/js/home.js" defer></script>
-    <script type="module" src="../src/js/team.js" defer></script>
-    <script type="module" src="../src/js/fullscreen.js" defer></script>
-    <script type="module" src="../src/js/theme.js" defer></script>
-    <script type="module" src="../src/js/menu.js" defer></script>
-    <script type="module" src="../src/js/dashboard.js" defer></script>
-    <script type="module" src="../src/js/language.js" defer></script>
-    <script type="module" src="../src/js/portfolio-timeline.js" defer></script>
-    <script type="module" src="../src/js/scroll-enhancements.js" defer></script>
+    <script type="module" src="../src/js/core/main.js" defer></script>
+    <script type="module" src="../src/js/core/router.js" defer></script>
+    <script type="module" src="../src/js/pages/home.js" defer></script>
+    <script type="module" src="../src/js/pages/explore.js" defer></script>
+    <script type="module" src="../src/js/pages/network.js" defer></script>
+    <script type="module" src="../src/js/pages/blog.js" defer></script>
+    <script type="module" src="../src/js/pages/aboutus.js" defer></script>
+    <script type="module" src="../src/js/pages/project-detail.js" defer></script>
+    <script type="module" src="../src/js/features/fullscreen.js" defer></script>
+    <script type="module" src="../src/js/utils/theme.js" defer></script>
+    <script type="module" src="../src/js/features/menu.js" defer></script>
+    <script type="module" src="../src/js/utils/language.js" defer></script>
+    <script type="module" src="../src/js/utils/search.js" defer></script>
+    <script type="module" src="../src/js/features/scroll-enhancements.js" defer></script>
 </body>
 
 </html>

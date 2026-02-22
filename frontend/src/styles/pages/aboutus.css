@@ -1,0 +1,201 @@
+/* ========================================
+   About Us Page Styles
+   ======================================== */
+
+/* About Us Page Container */
+.aboutus-page {
+  width: 100%;
+  /* min-height: 100vh; */
+  padding-top: 100px;
+}
+
+/* Page Header - Centered */
+.aboutus-page .page-header {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+  padding: 0 var(--spacing-md);
+}
+
+.aboutus-page .page-title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+}
+
+/* Content Container - Simple and Clean */
+.aboutus-content {
+  padding: var(--spacing-md);
+  max-width: 90%;
+  margin: auto;
+}
+
+/* Text Content - Simple, No Borders */
+.aboutus-text {
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  line-height: 2;
+}
+
+.aboutus-text p {
+  margin: 0 0 2rem 0;
+  text-align: justify;
+  hyphens: auto;
+  font-size: var(--font-size-lg);
+}
+
+.aboutus-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Styling */
+.aboutus-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.aboutus-section h2 {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-lg) 0;
+  line-height: var(--line-height-tight);
+}
+
+.aboutus-section h3 {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin: var(--spacing-xl) 0 var(--spacing-md) 0;
+  line-height: var(--line-height-tight);
+}
+
+/* Section Divider */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--glass-border-light);
+  margin: var(--spacing-2xl) 0;
+  opacity: 0.5;
+}
+
+/* Footer Section */
+.aboutus-footer {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.brand-signature {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.brand-tagline {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+/* RTL Support */
+html[dir="rtl"] .aboutus-text p {
+  text-align: justify;
+}
+
+html[dir="rtl"] .aboutus-section h2,
+html[dir="rtl"] .aboutus-section h3 {
+  text-align: right;
+}
+
+html[dir="rtl"] .aboutus-footer {
+  text-align: center;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+  .aboutus-page {
+    padding-top: 120px;
+  }
+
+  .aboutus-page .page-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .aboutus-page .page-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .aboutus-content {
+    padding: 0 var(--spacing-md);
+    padding-bottom: var(--spacing-2xl);
+    max-width: 100%;
+  }
+
+  .aboutus-text {
+    font-size: var(--font-size-md);
+  }
+
+  .aboutus-text p {
+    margin-bottom: 1.8rem;
+  }
+
+  .aboutus-section h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .aboutus-section h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  .section-divider {
+    margin: var(--spacing-xl) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutus-page {
+    padding-top: 100px;
+  }
+
+  .aboutus-page .page-header {
+    margin-bottom: var(--spacing-xl);
+    padding: 0 var(--spacing-sm);
+  }
+
+  .aboutus-page .page-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .aboutus-content {
+    padding: 0 var(--spacing-sm);
+    padding-bottom: var(--spacing-xl);
+  }
+
+  .aboutus-text {
+    font-size: var(--font-size-base);
+  }
+
+  .aboutus-text p {
+    margin-bottom: 1.5rem;
+  }
+
+  .aboutus-section h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .aboutus-section h3 {
+    font-size: var(--font-size-md);
+  }
+
+  .brand-signature {
+    font-size: var(--font-size-lg);
+  }
+
+  .brand-tagline {
+    font-size: var(--font-size-sm);
+  }
+}
+
+

@@ -1,75 +1,130 @@
-# AZ Arch
+<div align="center">
+  <a href="https://az-arch.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://ik.imagekit.io/azarch/readme-assets/logo-white.png?tr=w-300">
+      <source media="(prefers-color-scheme: light)" srcset="https://ik.imagekit.io/azarch/readme-assets/logo-black.png?tr=w-300">
+      <img alt="AZ Arch Logo" src="https://ik.imagekit.io/azarch/readme-assets/logo-black.png?tr=w-300" width="100">
+    </picture>
+  </a>
 
-**پلتفرمی برای یکپارچه‌سازی تمام نیازهای معماری**
+  <br>
 
----
+  # AZ Architecture (AZ Arch)
+  <p><i>/ æz ɑːrtʃ / &nbsp;&nbsp;&nbsp; / اَز آرچ /</i></p>
 
-## معرفی کوتاه
+  **The Architecture Network &nbsp;|&nbsp; شبکه معماری**
 
-AZ Arch یک بستر حرفه‌ای و یکپارچه برای معماران، طراحان و فعالان حوزه‌ی ساخت‌وساز و هنر است.
-این پلتفرم با هدف پوشش همه‌جانبه‌ی نیازهای حرفه‌ای در حوزه معماری طراحی شده است؛ از ارائه و مستندسازی پروژه‌ها گرفته تا دسترسی به منابع تخصصی مانند مقالات، پروژه‌های منتشرشده و محتوای مرجع مرتبط.
+  <p>
+    <a href="README.fa.md">🇮🇷 مستندات فارسی</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="README.md">🇺🇸 English Docs</a>
+  </p>
 
----
+  <br>
 
-## چه چیزی AZ Arch را متمایز می‌کند؟
+  <p>
+    Architecture is the language of culture. We are building the syntax to preserve it.
+  </p>
 
-* **یکپارچه‌سازی ابزارها**: تمام آنچه یک معمار نیاز دارد، در یک بستر منسجم
-* **طراحی ساختاریافته و مینیمال**: تمرکز بر عملکرد، سادگی و وضوح
-* **توسعه مبتنی بر هوش مصنوعی**: محتوای پلتفرم و امکانات آن به کمک AI توسعه می‌یابند
+  <a href="https://az-arch.vercel.app"><strong>➥ Live Demo</strong></a>
+  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+  <a href="#-getting-started">Run Locally</a>
 
----
+  <br><br>
+</div>
 
-## تیم ما
 
-* **سید احمد میرجلالیان** — معمار، توسعه‌دهنده و بنیان‌گذار
-* **زهرا خطیبی** — پژوهشگر، استراتژیست و همراه رشد برند
+## About The Project
 
----
 
-## تماس با ما
+> **"Az" (از)** in Persian means **"From"**. It signifies the starting point.
+> **AZ Architecture** stands for *Born From Architecture*.
 
-* 📧 [info@az-arch.com](mailto:info@az-arch.com)
-* 🔗 linkedin.com/company/az-arch
-
----
-
-> AZ Arch بستری هوشمند برای معمارانی است که به دنبال انسجام، سادگی و ابزارهای کاربردی در یک فضای حرفه‌ای هستند.
-
----
-
-# AZ Arch
-
-**A platform to unify all architectural needs**
-
----
-
-## Introduction
-
-AZ Arch is a professional, unified platform built for architects, designers, and professionals in the construction and creative industries.
-It is designed to comprehensively address their needs—from showcasing and documenting projects to accessing specialized resources like academic articles, published works, and architecture-related content.
+**AZ Architecture** (Persian: *Az Memari*) is a dedicated platform designed to unify the fragmented landscape of architectural knowledge in Iran. It bridges the gap between past heritage and contemporary practice, creating a living archive and a professional network for architects, students, and researchers.
 
 ---
+---
+<br>
 
-## What Makes AZ Arch Unique?
+## Our Philosophy
 
-* **All-in-One Tools**: Everything an architect needs in one integrated space
-* **Structured & Minimal Design**: Functionality with clarity and simplicity
-* **AI-Driven Development**: Platform features and content evolve intelligently through AI tools
+We believe that progress comes from the free flow of knowledge and collective collaboration. Architectural knowledge should not be limited by networks or locations; it belongs to the community. AZ Arch is our response to fragmented knowledge—a unified platform to preserve memory and share experience.
 
 ---
+---
+<br>
 
-## Our Team
-
-* **Seyed Ahmad Mirjalalian** — Architect, Developer & Founder
-* **Zahra Khatibi** — Researcher, Strategist & Brand Growth Partner
+### Key Features
+* **Knowledge Unification:** A searchable, structured archive of Iranian architectural projects.
+* **Memory Preservation:** Documenting not just the final image, but the process and challenges.
+* **Professional Network:** Connecting architects, studios, and the industry without intermediaries.
+* **Performance First:** Built with a focus on speed, minimal footprint, and accessibility.
 
 ---
+---
+<br>
 
-## Contact
+## Tech Stack & Performance
 
-* 📧 [info@az-arch.com](mailto:info@az-arch.com)
-* 🔗 linkedin.com/company/az-arch
+This project is built with a **"Zero Dependency"** philosophy to ensure maximum performance and longevity.
+
+* **Frontend:** Vanilla JavaScript (ES6 Modules), HTML5, CSS3 (Variables for Theming).
+* **Routing:** Custom lightweight router (No heavy frameworks like React/Vue).
+* **Styling:** Native CSS with a responsive Design System.
+* **Assets:** Optimized via **ImageKit CDN** with auto-format delivery (WebP/AVIF).
+* **Deployment:** Vercel.
 
 ---
+---
+<br>
 
-> AZ Arch is a smart platform for architects seeking clarity, cohesion, and effective tools in a professional environment.
+## Getting Started
+
+Since this project uses native **ES Modules**, you need a local server to run it
+(Note: Opening index.html directly via double-click won't work due to browser security restrictions.)
+
+### Prerequisites
+* **Code Editor:** Any modern editor (e.g., **Cursor**, **VS Code**, ... ).
+* **Live Server Extension:** To serve the files locally.
+
+### Installation & Run
+
+1.  **Clone the repository:**
+    Download the project and enter the directory:
+    ```sh
+    git clone https://github.com/w3bgard/AZ-Architecture.git
+    cd AZ-Architecture
+    ```
+2.  **Open in your Editor:**
+    Open the root folder (`AZ-Architecture`) in **Cursor**, **VS Code**, or your preferred editor.
+
+3.  **Launch:**
+    Navigate to the `frontend` folder, right-click on `index.html` and select **"Open with Live Server"**.
+
+---
+---
+<br>
+
+## Contact Us
+
+* **Official Page:** [Follow AZ Architecture on LinkedIn](https://www.linkedin.com/company/az-arch)
+* **Founder:** [Seyed Ahmad Mirjalalian](https://www.linkedin.com/in/your-personal-profile)
+* **Status:** *Official email and full company profile are under development.*
+
+---
+---
+<br>
+
+<div align="center">
+  <br>
+  <b>AZ Architecture (AZ Arch)</b>
+  <br>
+  <i>"By the architecture community, for everyone"</i>
+  <br>
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://ik.imagekit.io/azarch/readme-assets/logo-white.png?tr=w-100">
+    <source media="(prefers-color-scheme: light)" srcset="https://ik.imagekit.io/azarch/readme-assets/logo-black.png?tr=w-100">
+    <img src="https://ik.imagekit.io/azarch/readme-assets/logo-black.png?tr=w-100" alt="AZ Arch Logo" width="60">
+  </picture>
+</div>

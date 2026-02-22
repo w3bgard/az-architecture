@@ -1,0 +1,512 @@
+/* ========================================
+   Shared Page Styles
+   Common styles used across explore, network, and blog pages
+   ======================================== */
+
+/* ========================================
+  Page Containers (Explore/Network/Blog)
+  Prevent shrink-to-content inside `.main-content` (flex + align-items:center),
+  so RTL/LTR text doesn't change page width.
+  ======================================== */
+.explore-page,
+.network-page,
+.blog-page {
+  width: 100%;
+  max-width: 85%; /* keep consistent with `.content-container` */
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Page Header (Common for all pages)
+   ======================================== */
+.explore-page .page-header,
+.network-page .page-header,
+.blog-page .page-header {
+  text-align: center;
+  margin: var(--spacing-xl) auto auto auto;
+}
+
+.explore-page .page-title,
+.network-page .page-title,
+.blog-page .page-title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm) 0;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.explore-page .page-subtitle,
+.network-page .page-subtitle,
+.blog-page .page-subtitle {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-muted);
+  margin: 0;
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+/* ========================================
+   Subsections Navigation (Explore & Network)
+   ======================================== */
+.explore-page .subsections-nav,
+.network-page .subsections-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg) 0;
+  flex-wrap: wrap;
+}
+
+/* Keep subsections navigation position fixed in RTL (Persian) */
+[dir="rtl"] .explore-page .subsections-nav,
+[dir="rtl"] .network-page .subsections-nav {
+  direction: ltr;
+}
+
+[dir="rtl"] .explore-page .subsection-btn,
+[dir="rtl"] .network-page .subsection-btn {
+  direction: rtl;
+}
+
+.explore-page .subsection-btn,
+.network-page .subsection-btn {
+  background: var(--color-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: none;
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  white-space: nowrap;
+}
+
+.explore-page .subsection-btn:hover,
+.network-page .subsection-btn:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+}
+
+.explore-page .subsection-btn.active,
+.network-page .subsection-btn.active {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-xl);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+}
+
+/* ========================================
+   Filters Section (Explore & Network)
+   ======================================== */
+.explore-filters-section,
+.network-filters-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.explore-page .filters-row,
+.network-page .filters-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  gap: var(--spacing-xs);
+  width: auto;
+}
+
+/* Keep filters position fixed in RTL (Persian) */
+[dir="rtl"] .explore-page .filters-row,
+[dir="rtl"] .network-page .filters-row {
+  direction: ltr;
+}
+
+[dir="rtl"] .explore-page .filter-item,
+[dir="rtl"] .network-page .filter-item {
+  direction: rtl;
+}
+
+.explore-page .filter-item,
+.network-page .filter-item {
+  display: flex;
+  align-items: center;
+  /* gap: var(--spacing-xs); */
+  background: var(--color-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  /* border: 1px solid var(--color-border); */
+  border-radius: var(--border-radius-md);
+  padding: 0 var(--spacing-sm);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.explore-page .filter-item:hover,
+.network-page .filter-item:hover {
+  background: var(--glass-bg-hover);
+}
+
+.explore-page .filter-icon,
+.network-page .filter-icon {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  flex-shrink: 0;
+}
+
+.explore-page .glass-filter-select,
+.network-page .glass-filter-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--spacing-xs) var(--spacing-lg) var(--spacing-xs) var(--spacing-xs);
+  
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  line-height: 1.5;
+  
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+  max-width: 200px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  /* Custom dropdown arrow */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 8px center;
+  background-size: 16px;
+  padding-left: 28px;
+  
+  /* Better text visibility */
+  text-align: left;
+  direction: ltr;
+}
+
+[dir="rtl"] .explore-page .glass-filter-select,
+[dir="rtl"] .network-page .glass-filter-select {
+  background-position: right 8px center;
+  padding-right: 28px;
+  padding-left: var(--spacing-xs);
+  text-align: right;
+  direction: rtl;
+}
+
+.explore-page .glass-filter-select:focus,
+.network-page .glass-filter-select:focus {
+  color: var(--color-text);
+  outline: none;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Select options styling */
+.explore-page .glass-filter-select option,
+.network-page .glass-filter-select option {
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+}
+
+/* First option (placeholder/title) styling */
+.explore-page .glass-filter-select option[value=""],
+.network-page .glass-filter-select option[value=""] {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+}
+
+.explore-page .glass-filter-select option:checked,
+.network-page .glass-filter-select option:checked {
+  background: var(--color-primary);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Light mode dropdown arrow */
+body:not(.dark-theme) .explore-page .glass-filter-select,
+body:not(.dark-theme) .network-page .glass-filter-select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* Dark mode specific styles for select dropdowns */
+body.dark-theme .explore-page .glass-filter-select,
+body.dark-theme .network-page .glass-filter-select {
+  color: var(--color-text);
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 8px center;
+  background-size: 16px;
+}
+
+[dir="rtl"] body.dark-theme .explore-page .glass-filter-select,
+[dir="rtl"] body.dark-theme .network-page .glass-filter-select {
+  background-position: right 8px center;
+}
+
+body.dark-theme .explore-page .glass-filter-select option,
+body.dark-theme .network-page .glass-filter-select option {
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--spacing-xs);
+}
+
+body.dark-theme .explore-page .glass-filter-select option:hover,
+body.dark-theme .explore-page .glass-filter-select option:checked,
+body.dark-theme .network-page .glass-filter-select option:hover,
+body.dark-theme .network-page .glass-filter-select option:checked {
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+body.dark-theme .explore-page .filter-icon,
+body.dark-theme .network-page .filter-icon {
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   Results Section (Common)
+   ======================================== */
+.explore-results,
+.network-results {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.explore-page .results-grid,
+.network-page .results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+/* ========================================
+   Placeholder Cards (Common for all pages)
+   ======================================== */
+.explore-page .placeholder-card,
+.network-page .placeholder-card {
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.explore-page .placeholder-card:hover,
+.network-page .placeholder-card:hover {
+  transform: translateY(-4px);
+}
+
+.explore-page .placeholder-image,
+.network-page .placeholder-image {
+  width: 100%;
+  height: 200px;
+  background: var(--glass-bg-hover);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.explore-page .placeholder-content h3,
+.network-page .placeholder-content h3,
+.blog-page .placeholder-content h3 {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.explore-page .placeholder-content p,
+.network-page .placeholder-content p,
+.blog-page .placeholder-content p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ========================================
+   No Results Message (Explore & Network)
+   ======================================== */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+}
+
+/* ========================================
+   Responsive Design (Common breakpoints)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .explore-page .page-header,
+  .network-page .page-header {
+    margin: var(--spacing-lg) auto auto auto;
+  }
+  
+  .explore-page .page-title,
+  .network-page .page-title,
+  .blog-page .page-title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .explore-page .page-subtitle,
+  .network-page .page-subtitle,
+  .blog-page .page-subtitle {
+    font-size: var(--font-size-base);
+  }
+  
+  /* Simplified subsections nav for mobile */
+  .explore-page .subsections-nav,
+  .network-page .subsections-nav {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) auto;
+    flex-direction: column;
+  }
+  
+  .explore-page .subsection-btn,
+  .network-page .subsection-btn {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-md);
+    width: 100%;
+  }
+  
+  .explore-page .subsection-btn.active,
+  .network-page .subsection-btn.active {
+    font-size: var(--font-size-md);
+    padding: var(--spacing-xs);
+  }
+  
+  /* Compact filters for mobile */
+  .explore-page .filters-row,
+  .network-page .filters-row {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  
+  .explore-page .filter-item,
+  .network-page .filter-item {
+    padding: var(--spacing-xs);
+  }
+  
+  .explore-page .glass-filter-select,
+  .network-page .glass-filter-select {
+    min-width: 100px;
+    max-width: 150px;
+    font-size: var(--font-size-sm);
+    background-size: 12px;
+    padding: var(--spacing-xs) var(--spacing-md) var(--spacing-xs) 22px;
+  }
+  
+  [dir="rtl"] .explore-page .glass-filter-select,
+  [dir="rtl"] .network-page .glass-filter-select {
+    padding: var(--spacing-xs) 22px var(--spacing-xs) var(--spacing-md);
+  }
+  
+  .explore-page .filter-icon,
+  .network-page .filter-icon {
+    font-size: var(--font-size-sm);
+  }
+  
+  .explore-page .results-grid,
+  .network-page .results-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .explore-page .page-header,
+  .network-page .page-header {
+    margin: var(--spacing-lg) auto auto auto;
+  }
+  
+  /* More compact subsections for small mobile */
+  .explore-page .subsections-nav,
+  .network-page .subsections-nav {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    margin: var(--spacing-sm) auto;
+    flex-direction: column;
+  }
+  
+  .explore-page .subsection-btn,
+  .network-page .subsection-btn {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+    white-space: nowrap;
+    width: 100%;
+  }
+  
+  .explore-page .subsection-btn.active,
+  .network-page .subsection-btn.active {
+    font-size: var(--font-size-md);
+    padding: var(--spacing-xs);
+  }
+  
+  /* Very compact filters */
+  .explore-page .filters-row,
+  .network-page .filters-row {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    justify-content: center;
+  }
+  
+  .explore-page .filter-item,
+  .network-page .filter-item {
+    flex: 0 1 auto;
+    min-width: 100px;
+    max-width: 150px;
+    padding: var(--spacing-xs);
+  }
+  
+  .explore-page .filter-icon,
+  .network-page .filter-icon {
+    font-size: 12px;
+    width: 12px;
+  }
+  
+  .explore-page .glass-filter-select,
+  .network-page .glass-filter-select {
+    min-width: 70px;
+    max-width: 110px;
+    font-size: 11px;
+    background-size: 10px;
+    background-position: left 4px center;
+    padding: 4px 4px 4px 16px;
+  }
+  
+  [dir="rtl"] .explore-page .glass-filter-select,
+  [dir="rtl"] .network-page .glass-filter-select {
+    background-position: right 4px center;
+    padding: 4px 16px 4px 4px;
+  }
+}
+
+

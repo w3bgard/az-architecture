@@ -1,0 +1,944 @@
+/* ========================================
+   Explore Page Styles
+   ======================================== */
+
+/* Note: Common page styles (header, subsections, filters, placeholders) 
+   are now in shared-pages.css */
+
+/* ========================================
+   CONTROLS WRAPPER (Filters + View Mode)
+   ======================================== */
+
+.controls-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ========================================
+   VIEW MODE CONTROLS
+   ======================================== */
+
+.view-mode-controls {
+  display: grid;
+  position: fixed;
+  left: var(--spacing-md);
+  gap: var(--spacing-xs);
+  align-items: center;
+  padding: 0;
+  margin-bottom: 0;
+  z-index: 1000;
+}
+
+.view-mode-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: var(--font-size-base);
+}
+
+.view-mode-btn:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+  border-color: var(--glass-border-light);
+}
+
+.view-mode-btn.active {
+  background: var(--glass-bg-hover);
+  /* background: rgb(255, 115, 0); */
+  color: var(--color-text);
+  border-color: var(--glass-border);
+}
+
+.view-mode-btn i {
+  pointer-events: none;
+}
+
+/* ========================================
+   PROJECT CARDS - Unified Design for Contemporary & Heritage
+   Full viewport height cards with large circular images
+   ======================================== */
+
+/* Default: Large View Mode */
+.results-grid {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 70vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: visible;
+  transition: all 0.3s ease;
+}
+
+/* Corner Frame Decorations */
+.project-card::before,
+.project-card::after,
+.project-card-frame::before,
+.project-card-frame::after {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+
+/* Top-left corner */
+/* .project-card::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--glass-border-light);
+  border-left: 2px solid var(--glass-border-light);
+  border-top-left-radius: var(--border-radius-2xl);
+} */
+
+/* Top-right corner */
+/* .project-card::after {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--glass-border-light);
+  border-right: 2px solid var(--glass-border-light);
+  border-top-right-radius: var(--border-radius-2xl);
+} */
+
+/* Frame element for bottom corners */
+.project-card-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Bottom-left corner */
+/* .project-card-frame::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-bottom: 2px solid var(--glass-border-light);
+  border-left: 2px solid var(--glass-border-light);
+  border-bottom-left-radius: var(--border-radius-2xl);
+} */
+
+/* Bottom-right corner */
+/* .project-card-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-bottom: 2px solid var(--glass-border-light);
+  border-right: 2px solid var(--glass-border-light);
+  border-bottom-right-radius: var(--border-radius-2xl);
+} */
+
+/* Dashed line decorations */
+.project-card-deco {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* .project-card-deco-top {
+  top: 0;
+  left: 140px;
+  right: 140px;
+  height: 2px;
+  border-top: 2px dashed var(--glass-border-light);
+}
+
+.project-card-deco-bottom {
+  bottom: 0;
+  left: 140px;
+  right: 140px;
+  height: 2px;
+  border-bottom: 2px dashed var(--glass-border-light);
+}
+
+.project-card-deco-left {
+  top: 140px;
+  bottom: 140px;
+  left: 0;
+  width: 2px;
+  border-left: 2px dashed var(--glass-border-light);
+}
+
+.project-card-deco-right {
+  top: 140px;
+  bottom: 140px;
+  right: 0;
+  width: 2px;
+  border-right: 2px dashed var(--glass-border-light);
+} */
+
+/* Single centered column: title → image → meta row → tags */
+.project-card-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+/* Title above image - centered */
+.project-card-title {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* Center Image - Large circular image */
+.project-card-image {
+  --image-size: min(60vw, 62vh, 620px);
+  width: var(--image-size);
+  height: var(--image-size);
+  min-width: 280px;
+  min-height: 280px;
+  aspect-ratio: 1/1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+.project-card-image:hover {
+  transform: scale(1.02);
+  transition: all 0.5s ease;
+}
+
+/* Meta row - 4 items in a horizontal row below image */
+.project-card-meta-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.project-card-meta-row .project-card-meta-item:not(:last-child)::after {
+  content: "·";
+  margin-left: var(--spacing-md);
+  color: var(--color-text-muted);
+  opacity: 0.4;
+  font-size: var(--font-size-base);
+}
+
+/* Meta info styling */
+.project-card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.project-card-meta-item i {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  width: 14px;
+  flex-shrink: 0;
+}
+
+/* Type and Year badges */
+.project-type-badge,
+.project-year-badge,
+.project-card-architect,
+.project-card-location {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Description - removed from design */
+.project-card-description {
+  display: none;
+}
+
+/* Tags - centered horizontal row */
+.project-card-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  overflow: hidden;
+}
+
+.project-tag {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  border: none;
+  transition: color 0.2s ease;
+  opacity: 0.6;
+}
+
+.project-tag:hover {
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.project-tag:not(:last-child)::after {
+  content: "•";
+  margin-left: var(--spacing-xs);
+  margin-right: 0;
+  color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+[dir="rtl"] .project-tag:not(:last-child)::after,
+html[lang="fa"] .project-tag:not(:last-child)::after {
+  margin-left: 0;
+  margin-right: var(--spacing-xs);
+}
+
+/* Circular View Button - Bottom Right of card */
+.project-view-btn {
+  position: absolute;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.project-view-btn:hover {
+  color: var(--color-text);
+  background: var(--glass-bg-hover);
+  transform: scale(1.05);
+}
+
+.project-view-btn i {
+  font-size: var(--font-size-base);
+  transition: transform 0.2s ease;
+}
+
+.project-view-btn:hover i {
+  transform: translateX(3px);
+}
+
+.project-view-btn span {
+  display: none;
+}
+
+/* ========================================
+   Responsive Design (Explore-specific)
+   ======================================== */
+
+/* Large desktops */
+@media (min-width: 1400px) {
+  .project-card-image {
+    --image-size: min(58vw, 68vh, 720px);
+    width: var(--image-size);
+    height: var(--image-size);
+  }
+}
+
+/* Mobile: View Mode Controls Below Filters */
+@media (max-width: 765px) {
+  /* Stack controls vertically on mobile */
+  .controls-wrapper {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  /* Remove fixed positioning for mobile */
+  .view-mode-controls {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Hide medium view button on mobile */
+  .view-mode-btn[data-view-mode="medium"] {
+    display: none;
+  }
+  
+  /* Make buttons slightly smaller on mobile */
+  .view-mode-btn {
+    width: 36px;
+    height: 36px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Large tablets and below */
+@media (max-width: 1200px) {
+  .project-card {
+    padding: var(--spacing-lg);
+    min-height: 60vh;
+  }
+
+  .project-card-image {
+    --image-size: min(55vw, 55vh, 560px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 260px;
+    min-height: 260px;
+  }
+
+  .project-card-title {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Medium tablets (landscape) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .project-card-image {
+    --image-size: min(55vw, 55vh, 500px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 260px;
+    min-height: 260px;
+  }
+}
+
+/* Tablet and below */
+@media (max-width: 765px) {
+  .explore-page .results-grid,
+  .network-page .results-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .project-card {
+    padding: var(--spacing-md);
+    min-height: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .project-card-center {
+    gap: var(--spacing-md);
+    width: 100%;
+  }
+
+  .project-card-image {
+    --image-size: min(78vw, 50vh, 420px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 220px;
+    min-height: 220px;
+  }
+
+  .project-card-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .project-card-meta-row {
+    gap: var(--spacing-xs);
+  }
+
+  .project-card-tags {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .project-card::before,
+  .project-card::after,
+  .project-card-frame::before,
+  .project-card-frame::after,
+  .project-card-deco-top,
+  .project-card-deco-bottom,
+  .project-card-deco-left,
+  .project-card-deco-right {
+    display: none;
+  }
+  
+  /* 6. Button - Last */
+  .project-view-btn {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    left: auto;
+    width: 60px;
+    height: 60px;
+    margin: var(--spacing-sm) auto 0;
+    order: 7;
+  }
+  
+  /* Hide frame decorations on tablet/mobile */
+  .project-card-frame {
+    display: none;
+  }
+}
+
+/* Large mobile (landscape phones) */
+@media (max-width: 640px) and (min-width: 481px) {
+  .project-card-image {
+    --image-size: min(70vw, 48vh, 420px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 220px;
+    min-height: 220px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  /* Project Cards */
+  .project-card {
+    padding: var(--spacing-sm);
+    min-height: auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-xxs);
+  }
+  
+  .project-card-image {
+    /* Mobile: Larger relative size for smaller screens */
+    --image-size: min(80vw, 46vh, 350px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 180px;
+    min-height: 180px;
+    max-width: none;
+    margin: 0 auto var(--spacing-xs);
+  }
+  
+  .project-card-title {
+    font-size: var(--font-size-base);
+    text-align: center;
+    width: 100%;
+  }
+  
+  .project-card-meta-item {
+    font-size: var(--font-size-xs);
+    justify-content: center;
+    gap: var(--spacing-xxs);
+  }
+  
+  .project-card-meta-item i {
+    font-size: var(--font-size-xs);
+  }
+  
+  /* Description removed */
+  
+  .project-card-tags {
+    gap: var(--spacing-xxs);
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .project-tag {
+    font-size: var(--font-size-xs);
+  }
+  
+  .project-view-btn {
+    width: 50px;
+    height: 50px;
+    margin: var(--spacing-xs) auto 0;
+  }
+  
+  .project-view-btn i {
+    font-size: var(--font-size-base);
+  }
+  
+}
+
+/* Very small screens (general project card styles) */
+@media (max-width: 360px) {
+  .project-card {
+    padding: var(--spacing-xs);
+    min-height: auto;
+    gap: 2px;
+  }
+  
+  .project-card-image {
+    /* Very small screens: prioritize fitting in viewport */
+    --image-size: min(80vw, 38vh, 280px);
+    width: var(--image-size);
+    height: var(--image-size);
+    min-width: 150px;
+    min-height: 150px;
+    margin-bottom: var(--spacing-xxs);
+  }
+  
+  .project-card-title {
+    font-size: var(--font-size-sm);
+  }
+  
+  .project-card-meta-item {
+    font-size: 10px;
+  }
+  
+  .project-tag {
+    font-size: 10px;
+  }
+  
+  .project-view-btn {
+    width: 42px;
+    height: 42px;
+    margin-top: var(--spacing-xxs);
+  }
+  
+  .project-content-top,
+  .project-content-bottom {
+    gap: 2px;
+  }
+}
+
+/* Ensure explore-page is full width on smaller screens */
+@media (max-width: 765px) {
+  .explore-page {
+    max-width: 100%;
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .explore-results {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   VIEW MODE VARIATIONS
+   ======================================== */
+
+/* Large View Mode (Default) */
+.results-grid[data-view-mode="large"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* Medium View Mode */
+.results-grid[data-view-mode="medium"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.results-grid[data-view-mode="medium"] .project-card {
+  padding: var(--spacing-lg);
+  min-height: auto;
+}
+
+.results-grid[data-view-mode="medium"] .project-card-center {
+  gap: var(--spacing-md);
+}
+
+.results-grid[data-view-mode="medium"] .project-card-image {
+  --image-size: 300px;
+  width: var(--image-size);
+  height: var(--image-size);
+  min-width: 300px;
+  min-height: 300px;
+}
+
+.results-grid[data-view-mode="medium"] .project-card-title {
+  font-size: var(--font-size-lg);
+}
+
+.results-grid[data-view-mode="medium"] .project-view-btn {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  margin: var(--spacing-sm) auto 0;
+}
+
+/* Hide decorations in medium view */
+.results-grid[data-view-mode="medium"] .project-card::before,
+.results-grid[data-view-mode="medium"] .project-card::after,
+.results-grid[data-view-mode="medium"] .project-card-frame {
+  display: none;
+}
+
+/* List View Mode */
+.results-grid[data-view-mode="list"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Compact list gap on mobile */
+@media (max-width: 765px) {
+  .results-grid[data-view-mode="list"] {
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid[data-view-mode="list"] {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* List view: grid with 3 columns — image | content | button */
+.results-grid[data-view-mode="list"] .project-card {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: var(--spacing-md);
+  row-gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Dissolve center wrapper so children become direct grid children */
+.results-grid[data-view-mode="list"] .project-card-center {
+  display: contents;
+}
+
+.results-grid[data-view-mode="list"] .project-card-image {
+  --image-size: 120px;
+  width: var(--image-size);
+  height: var(--image-size);
+  min-width: 120px;
+  min-height: 120px;
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  justify-self: center;
+}
+
+.results-grid[data-view-mode="list"] .project-card-title {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--font-size-base);
+  text-align: left;
+  align-self: end;
+}
+
+[dir="rtl"] .results-grid[data-view-mode="list"] .project-card-title,
+html[lang="fa"] .results-grid[data-view-mode="list"] .project-card-title {
+  text-align: right;
+}
+
+.results-grid[data-view-mode="list"] .project-card-meta-row {
+  grid-column: 2;
+  grid-row: 2;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  align-self: center;
+}
+
+[dir="rtl"] .results-grid[data-view-mode="list"] .project-card-meta-row,
+html[lang="fa"] .results-grid[data-view-mode="list"] .project-card-meta-row {
+  justify-content: flex-end;
+}
+
+.results-grid[data-view-mode="list"] .project-card-tags {
+  grid-column: 2;
+  grid-row: 3;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  align-self: start;
+}
+
+[dir="rtl"] .results-grid[data-view-mode="list"] .project-card-tags,
+html[lang="fa"] .results-grid[data-view-mode="list"] .project-card-tags {
+  justify-content: flex-end;
+}
+
+.results-grid[data-view-mode="list"] .project-view-btn {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  position: relative;
+  bottom: auto;
+  right: auto;
+  margin: 0;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* Hide decorations in list view */
+.results-grid[data-view-mode="list"] .project-card::before,
+.results-grid[data-view-mode="list"] .project-card::after,
+.results-grid[data-view-mode="list"] .project-card-frame {
+  display: none;
+}
+
+/* ========================================
+   Responsive Adjustments for View Modes
+   ======================================== */
+
+/* Extra small mobile screens */
+@media (max-width: 480px) {
+  .controls-wrapper {
+    gap: var(--spacing-xs);
+  }
+  
+  .view-mode-btn {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Medium view responsive */
+@media (max-width: 1024px) {
+  .results-grid[data-view-mode="medium"] {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+  
+  .results-grid[data-view-mode="medium"] .project-card-image {
+    --image-size: 260px;
+    min-width: 260px;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 765px) {
+  .results-grid[data-view-mode="medium"] {
+    grid-template-columns: 1fr;
+  }
+  
+  .results-grid[data-view-mode="medium"] .project-card-image {
+    --image-size: 280px;
+    min-width: 240px;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid[data-view-mode="medium"] .project-card-image {
+    --image-size: 220px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+}
+
+/* List view responsive - Compact horizontal layout for mobile */
+@media (max-width: 765px) {
+  .results-grid[data-view-mode="list"] .project-card {
+    grid-template-columns: 100px 1fr auto;
+    grid-template-rows: auto;
+    align-items: center;
+    padding: var(--spacing-sm);
+    min-height: auto;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .results-grid[data-view-mode="list"] .project-card {
+    grid-template-columns: 80px 1fr auto;
+    column-gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .results-grid[data-view-mode="list"] .project-card-image {
+    --image-size: 80px;
+    min-width: 80px;
+    min-height: 80px;
+  }
+
+  .results-grid[data-view-mode="list"] .project-card-title {
+    font-size: var(--font-size-sm);
+  }
+
+  .results-grid[data-view-mode="list"] .project-card-meta-item {
+    font-size: var(--font-size-xs);
+  }
+
+  /* Hide tags on mobile list view */
+  .results-grid[data-view-mode="list"] .project-card-tags {
+    display: none;
+  }
+
+  .results-grid[data-view-mode="list"] .project-view-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .results-grid[data-view-mode="list"] .project-view-btn i {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid[data-view-mode="list"] .project-card {
+    grid-template-columns: 64px 1fr auto;
+    padding: var(--spacing-xs);
+    column-gap: var(--spacing-xs);
+  }
+
+  .results-grid[data-view-mode="list"] .project-card-image {
+    --image-size: 64px;
+    min-width: 64px;
+    min-height: 64px;
+  }
+
+  .results-grid[data-view-mode="list"] .project-card-meta-item {
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .results-grid[data-view-mode="list"] .project-view-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .results-grid[data-view-mode="list"] .project-view-btn i {
+    font-size: var(--font-size-xs);
+  }
+}
