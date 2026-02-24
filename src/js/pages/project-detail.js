@@ -220,16 +220,29 @@ export class ProjectDetailPage {
   configureUIForProjectType() {
     const isHeritage = this.currentProjectType === 'heritage';
     
+    // Fields to always hide (not in requirements)
+    const hiddenFields = ['info-architect', 'info-project-status'];
+    
     // Heritage-only fields
     const heritageFields = document.querySelectorAll('.info-heritage-only');
     heritageFields.forEach(field => {
-      field.style.display = isHeritage ? 'flex' : 'none';
+      // Always hide fields in the hiddenFields list
+      if (hiddenFields.includes(field.id)) {
+        field.style.display = 'none';
+      } else {
+        field.style.display = isHeritage ? 'flex' : 'none';
+      }
     });
     
     // Contemporary-only fields
     const contemporaryFields = document.querySelectorAll('.info-contemporary-only');
     contemporaryFields.forEach(field => {
-      field.style.display = isHeritage ? 'none' : 'flex';
+      // Always hide fields in the hiddenFields list
+      if (hiddenFields.includes(field.id)) {
+        field.style.display = 'none';
+      } else {
+        field.style.display = isHeritage ? 'none' : 'flex';
+      }
     });
     
     // Update second column title for contemporary projects
@@ -272,6 +285,7 @@ export class ProjectDetailPage {
     
     this.populateHero();
     this.populateQuickInfo();
+    this.populateCredits();
     this.populateDescription();
     this.populateGallery();
     this.populateFeatures();
@@ -380,15 +394,7 @@ export class ProjectDetailPage {
       eraValue.textContent = century ? `${period} (${century})` : period;
     }
     
-    // Architect (may be unknown for heritage)
-    const architectValue = document.getElementById('info-architect-value');
-    if (architectValue && project.architect) {
-      architectValue.textContent = isRTL ? 
-        (project.architect.name_fa || project.architect.name_en || (isRTL ? 'نامشخص' : 'Unknown')) :
-        (project.architect.name_en || project.architect.name_fa || 'Unknown');
-    } else if (architectValue) {
-      architectValue.textContent = isRTL ? 'نامشخص' : 'Unknown';
-    }
+    // Note: Architect field is hidden per requirements
     
     // Preservation Status
     const statusValue = document.getElementById('info-status-value');
@@ -435,13 +441,7 @@ export class ProjectDetailPage {
       architectStudioValue.textContent = architectText || '-';
     }
     
-    // Project Status (for contemporary)
-    const projectStatusValue = document.getElementById('info-project-status-value');
-    if (projectStatusValue && project.status) {
-      projectStatusValue.textContent = isRTL ?
-        (project.status.status_fa || project.status.status_en || project.status) :
-        (project.status.status_en || project.status.status_fa || project.status);
-    }
+    // Note: Project Status field is hidden per requirements
   }
 
   /**
@@ -1068,6 +1068,164 @@ export class ProjectDetailPage {
       return obj[faKey] || obj[enKey] || obj[baseKey] || '';
     }
     return obj[enKey] || obj[faKey] || obj[baseKey] || '';
+  }
+
+  /**
+   * Slugify a name for use in network links
+   */
+  slugify(text) {
+    return text
+      .toString()
+      .toLowerCase()
+      .trim()
+      .replace(/[\s_]+/g, '-')
+      .replace(/[^\w\u0600-\u06FF-]+/g, '')
+      .replace(/--+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  /**
+   * Wrap a name (or comma-separated names in a string) in network link anchors
+   */
+  wrapWithNetworkLinks(value) {
+    if (!value) return '';
+
+    if (Array.isArray(value)) {
+      return value
+        .map(name => `<a href="#network/${this.slugify(name)}" class="network-link">${name}</a>`)
+        .join(', ');
+    }
+
+    const names = value.split(',').map(n => n.trim()).filter(Boolean);
+    if (names.length > 1) {
+      return names
+        .map(name => `<a href="#network/${this.slugify(name)}" class="network-link">${name}</a>`)
+        .join(', ');
+    }
+
+    return `<a href="#network/${this.slugify(value)}" class="network-link">${value}</a>`;
+  }
+
+  /**
+   * Populate the credits & details section
+   */
+  populateCredits() {
+    const project = this.currentProject;
+    const creditsList = document.getElementById('credits-list');
+    const creditsSection = document.getElementById('project-credits');
+
+    if (!creditsList) return;
+
+    const items = [];
+
+    const architectName = this.getLocalizedValue(project.architect, 'name');
+    if (architectName) {
+      items.push({
+        icon: 'fa-drafting-compass',
+        label: 'Architect',
+        value: this.wrapWithNetworkLinks(architectName)
+      });
+    }
+
+    const studioName = this.getLocalizedValue(project.studio, 'name');
+    if (studioName) {
+      items.push({
+        icon: 'fa-building',
+        label: 'Studio',
+        value: this.wrapWithNetworkLinks(studioName)
+      });
+    }
+
+    if (project.completion_year) {
+      items.push({
+        icon: 'fa-calendar-check',
+        label: 'Completion Year',
+        value: project.completion_year
+      });
+    }
+
+    if (project.dimensions?.area_sqm) {
+      items.push({
+        icon: 'fa-vector-square',
+        label: 'Area',
+        value: `${project.dimensions.area_sqm.toLocaleString()} m&sup2;`
+      });
+    }
+
+    if (project.dimensions?.height_m) {
+      items.push({
+        icon: 'fa-ruler-vertical',
+        label: 'Height',
+        value: `${project.dimensions.height_m} m`
+      });
+    }
+
+    const teamRoles = [
+      { key: 'design_team',              icon: 'fa-users',       label: 'Design Team' },
+      { key: 'structural_design',        icon: 'fa-hard-hat',    label: 'Structural Design' },
+      { key: 'electrical_engineering',    icon: 'fa-bolt',        label: 'Electrical Engineering' },
+      { key: 'mechanical_engineering',    icon: 'fa-fan',         label: 'Mechanical Engineering' },
+      { key: 'construction_management',   icon: 'fa-tools',       label: 'Construction Management' },
+      { key: 'landscape',                icon: 'fa-tree',        label: 'Landscape' },
+      { key: 'interior_design',          icon: 'fa-couch',       label: 'Interior Design' },
+      { key: 'lighting_consultant',      icon: 'fa-lightbulb',   label: 'Lighting Consultant' },
+      { key: 'supervisor',               icon: 'fa-eye',         label: 'Supervisor' },
+      { key: 'civil_engineer',           icon: 'fa-hard-hat',    label: 'Civil Engineer' },
+    ];
+
+    if (project.team) {
+      for (const role of teamRoles) {
+        const val = project.team[role.key];
+        if (!val || (Array.isArray(val) && val.length === 0)) continue;
+        items.push({
+          icon: role.icon,
+          label: role.label,
+          value: this.wrapWithNetworkLinks(val)
+        });
+      }
+    }
+
+    if (project.photographers?.length) {
+      items.push({
+        icon: 'fa-camera',
+        label: 'Photographers',
+        value: this.wrapWithNetworkLinks(project.photographers)
+      });
+    }
+
+    if (project.manufacturers?.length) {
+      items.push({
+        icon: 'fa-industry',
+        label: 'Manufacturers',
+        value: project.manufacturers.join(', ')
+      });
+    }
+
+    if (project.client) {
+      const clientName = project.client.owner || project.client.client;
+      if (clientName) {
+        items.push({
+          icon: 'fa-user',
+          label: 'Client',
+          value: clientName
+        });
+      }
+    }
+
+    if (items.length === 0) {
+      if (creditsSection) creditsSection.style.display = 'none';
+      return;
+    }
+
+    if (creditsSection) creditsSection.style.display = 'block';
+
+    creditsList.innerHTML = items.map(item => `
+      <li>
+        <i class="fas ${item.icon}"></i>
+        <span class="credit-label">${item.label}</span>
+        <span class="credit-value">${item.value}</span>
+      </li>
+    `).join('');
   }
 
   /**

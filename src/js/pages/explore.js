@@ -580,6 +580,7 @@ export class ExplorePage {
 
   /**
    * Add click handlers to project card view buttons to navigate to project detail page
+   * and initialize circular glass cursor for image hover
    */
   addProjectCardClickHandlers() {
     const viewButtons = document.querySelectorAll('.project-view-btn');
@@ -591,6 +592,51 @@ export class ExplorePage {
         const projectType = btn.dataset.projectType;
         if (slug && projectType) {
           // Navigate to project detail page
+          window.location.hash = `#${projectType}/${slug}`;
+        }
+      });
+    });
+
+    // Initialize circular glass cursor for project card images
+    this.initializeImageCursor();
+  }
+
+  /**
+   * Initialize circular glass cursor that follows mouse on project card images
+   */
+  initializeImageCursor() {
+    const projectImages = document.querySelectorAll('.project-card-image');
+    
+    projectImages.forEach(image => {
+      const cursor = image.querySelector('.project-card-cursor');
+      if (!cursor) return;
+
+      // Mouse enter - show cursor
+      image.addEventListener('mouseenter', () => {
+        cursor.classList.add('active');
+      });
+
+      // Mouse leave - hide cursor
+      image.addEventListener('mouseleave', () => {
+        cursor.classList.remove('active');
+      });
+
+      // Mouse move - update cursor position
+      image.addEventListener('mousemove', (e) => {
+        const rect = image.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        cursor.style.left = `${x}px`;
+        cursor.style.top = `${y}px`;
+      });
+
+      // Click on image to navigate
+      image.addEventListener('click', (e) => {
+        // Don't navigate if clicking on the cursor itself (though cursor has pointer-events: none)
+        const slug = image.dataset.slug;
+        const projectType = image.dataset.projectType;
+        if (slug && projectType) {
           window.location.hash = `#${projectType}/${slug}`;
         }
       });
@@ -651,8 +697,8 @@ export class ExplorePage {
 
       metaItems = `
         ${type ? `<span class="project-card-meta-item project-type-badge"><i class="fas fa-landmark"></i> ${type}</span>` : ''}
-        ${period ? `<span class="project-card-meta-item project-year-badge"><i class="fas fa-clock"></i> ${period}</span>` : ''}
         ${location ? `<span class="project-card-meta-item project-card-location"><i class="fas fa-map-marker-alt"></i> ${location}</span>` : ''}
+        ${period ? `<span class="project-card-meta-item project-year-badge"><i class="fas fa-clock"></i> ${period}</span>` : ''}
       `;
     } else {
       let architectInfo = '';
@@ -665,10 +711,10 @@ export class ExplorePage {
       const year = item.completion_year || item.year || '';
 
       metaItems = `
-        ${type ? `<span class="project-card-meta-item project-type-badge"><i class="fas fa-building"></i> ${type}</span>` : ''}
-        ${year ? `<span class="project-card-meta-item project-year-badge"><i class="fas fa-calendar"></i> ${year}</span>` : ''}
-        ${location ? `<span class="project-card-meta-item project-card-location"><i class="fas fa-map-marker-alt"></i> ${location}</span>` : ''}
         ${architectInfo ? `<span class="project-card-meta-item project-card-architect"><i class="fas fa-user"></i> ${architectInfo}</span>` : ''}
+        ${type ? `<span class="project-card-meta-item project-type-badge"><i class="fas fa-building"></i> ${type}</span>` : ''}
+        ${location ? `<span class="project-card-meta-item project-card-location"><i class="fas fa-map-marker-alt"></i> ${location}</span>` : ''}
+        ${year ? `<span class="project-card-meta-item project-year-badge"><i class="fas fa-calendar"></i> ${year}</span>` : ''}
       `;
     }
 
@@ -676,21 +722,21 @@ export class ExplorePage {
 
     return `
       <div class="project-card" data-id="${item.id}" data-slug="${slug}" data-project-type="${projectType}">
-        <div class="project-card-frame"></div>
-
-        <!-- Single centered column: title → image → meta row → tags -->
+        <!-- Single centered column: title → meta row → image → tags -->
         <div class="project-card-center">
           <h3 class="project-card-title">${title}</h3>
-          <div class="project-card-image" style="background-image: url('${coverUrl}')"></div>
           <div class="project-card-meta-row">
             ${metaItems}
           </div>
+          <div class="project-card-image" style="background-image: url('${coverUrl}')" data-slug="${slug}" data-project-type="${projectType}">
+            <div class="project-card-cursor">
+              <div class="project-card-cursor-content">
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
           ${tags ? `<div class="project-card-tags">${tags}</div>` : ''}
         </div>
-
-        <button class="project-view-btn" data-slug="${slug}" data-project-type="${projectType}">
-          <i class="fas fa-arrow-right"></i>
-        </button>
       </div>
     `;
   }

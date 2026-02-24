@@ -32,43 +32,7 @@
                 <!-- Quick Info Section - Inside Hero Overlay -->
                 <div class="project-quick-info" id="project-quick-info">
                     <div class="quick-info-grid">
-                        <!-- Location - Common to both types -->
-                        <div class="info-item" id="info-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div class="info-content">
-                                <span class="info-label" data-i18n="projectDetail.location">Location</span>
-                                <span class="info-value" id="info-location-value"><!-- Location --></span>
-                            </div>
-                        </div>
-
-                        <!-- Era - Heritage only -->
-                        <div class="info-item info-heritage-only" id="info-era">
-                            <i class="fas fa-history"></i>
-                            <div class="info-content">
-                                <span class="info-label" data-i18n="projectDetail.era">Era</span>
-                                <span class="info-value" id="info-era-value"><!-- Era --></span>
-                            </div>
-                        </div>
-
-                        <!-- Completion Year - Contemporary only -->
-                        <div class="info-item info-contemporary-only" id="info-completion-year" style="display: none;">
-                            <i class="fas fa-calendar-check"></i>
-                            <div class="info-content">
-                                <span class="info-label" data-i18n="projectDetail.completionYear">Completion Year</span>
-                                <span class="info-value" id="info-completion-year-value"><!-- Year --></span>
-                            </div>
-                        </div>
-
-                        <!-- Architect - Heritage (may be unknown) -->
-                        <div class="info-item info-heritage-only" id="info-architect">
-                            <i class="fas fa-drafting-compass"></i>
-                            <div class="info-content">
-                                <span class="info-label" data-i18n="projectDetail.architect">Architect</span>
-                                <span class="info-value" id="info-architect-value"><!-- Architect --></span>
-                            </div>
-                        </div>
-
-                        <!-- Architect/Studio - Contemporary only -->
+                        <!-- Architect/Studio - Contemporary only (1st for contemporary) -->
                         <div class="info-item info-contemporary-only" id="info-architect-studio" style="display: none;">
                             <i class="fas fa-building"></i>
                             <div class="info-content">
@@ -79,7 +43,7 @@
                             </div>
                         </div>
 
-                        <!-- Type - Common to both types -->
+                        <!-- Type - Common to both types (2nd for both) -->
                         <div class="info-item" id="info-type">
                             <i class="fas fa-building"></i>
                             <div class="info-content">
@@ -88,7 +52,34 @@
                             </div>
                         </div>
 
-                        <!-- Preservation Status - Heritage only -->
+                        <!-- Location - Common to both types (3rd for contemporary, 2nd for heritage) -->
+                        <div class="info-item" id="info-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.location">Location</span>
+                                <span class="info-value" id="info-location-value"><!-- Location --></span>
+                            </div>
+                        </div>
+
+                        <!-- Completion Year - Contemporary only (4th for contemporary) -->
+                        <div class="info-item info-contemporary-only" id="info-completion-year" style="display: none;">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.completionYear">Completion Year</span>
+                                <span class="info-value" id="info-completion-year-value"><!-- Year --></span>
+                            </div>
+                        </div>
+
+                        <!-- Era - Heritage only (3rd for heritage) -->
+                        <div class="info-item info-heritage-only" id="info-era">
+                            <i class="fas fa-history"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.era">Era</span>
+                                <span class="info-value" id="info-era-value"><!-- Era --></span>
+                            </div>
+                        </div>
+
+                        <!-- Preservation Status - Heritage only (4th for heritage) -->
                         <div class="info-item info-heritage-only" id="info-status">
                             <i class="fas fa-shield-alt"></i>
                             <div class="info-content">
@@ -98,7 +89,16 @@
                             </div>
                         </div>
 
-                        <!-- Project Status - Contemporary only -->
+                        <!-- Architect - Heritage (hidden - not in requirements) -->
+                        <div class="info-item info-heritage-only" id="info-architect" style="display: none;">
+                            <i class="fas fa-drafting-compass"></i>
+                            <div class="info-content">
+                                <span class="info-label" data-i18n="projectDetail.architect">Architect</span>
+                                <span class="info-value" id="info-architect-value"><!-- Architect --></span>
+                            </div>
+                        </div>
+
+                        <!-- Project Status - Contemporary only (hidden - not in requirements) -->
                         <div class="info-item info-contemporary-only" id="info-project-status" style="display: none;">
                             <i class="fas fa-tasks"></i>
                             <div class="info-content">
@@ -109,6 +109,13 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Credits & Details Section -->
+        <section class="project-credits" id="project-credits">
+            <ul class="credits-list" id="credits-list">
+                <!-- Populated via JS -->
+            </ul>
         </section>
 
         <!-- Description Section -->
